@@ -1,0 +1,17 @@
+{
+  "id": "/Korean-5-Grade-Comic/",
+  "name": "내일 네 컷 · 무대에서 사라진 친구",
+  "short_name": "내일 네 컷",
+  "description": "초등 5학년 국어 1단원 '대화를 나누어요'를 13화 만화와 활동으로 배우는 웹앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fd",
+  "theme_color": "#faf9ff",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
