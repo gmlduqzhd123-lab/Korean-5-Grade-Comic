@@ -20,6 +20,60 @@ dialog{color:var(--navy);border:none;border-radius:24px;background:white;padding
 
 .forecast{display:grid;grid-template-columns:1fr 1fr;gap:15px}.secret{aspect-ratio:4/3;display:grid;place-items:center;color:white;background:radial-gradient(circle at 15% 15%,#354184,#151838);border:2px solid var(--navy);border-radius:12px;overflow:hidden;text-align:center}.forecast p{padding:7px 2px 0;font-size:.94rem}.forecast b{color:var(--purple);margin-right:6px}.thought{background:#f1effe;line-height:1.55;border-radius:14px;font-size:1.05rem;padding:13px 16px}#voices .tabs{margin:12px 0}#voices .tabs button{flex:1}.cluepic img{aspect-ratio:1.6}.quote{font-size:1.06rem}.mhead h2{font-size:1.25rem}.castlist>div:nth-child(3) img{object-position:center 26%}
 @media print{.ruled,.ruled.longline{height:auto;background:none}.ruled>div{height:10mm;border-bottom:1px solid #a2a3ad}.ruled{margin-bottom:5mm}.worksheet h3{margin-top:6mm}.wpic h3{margin-top:0}.worksheet h1{font-size:22pt}}
+/* 단원 선택 */
+.volumes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 19px}
+.volumes a{display:flex;justify-content:flex-start;gap:14px;min-width:0;padding:8px 17px 8px 9px;border:1px solid var(--line);border-radius:16px;background:white;color:#515671;box-shadow:0 3px 10px #191d3e04;white-space:normal}
+.volumes a img{width:76px;height:47px;object-fit:cover;object-position:80% 40%;border-radius:10px;flex-shrink:0}
+.volumes a>div{display:flex;align-items:center;gap:12px;font-weight:780;font-size:1.04rem;line-height:1.45}
+.volumes b{border-radius:8px;background:#eceff7;color:#4e536a;padding:3px 8px;font-size:.81rem;flex-shrink:0}
+.volumes a>svg{margin-left:auto}
+.volumes a:hover{border-color:var(--purple)}
+.volumes a[aria-current]{box-shadow:inset 0 0 0 1px var(--purple);border-color:var(--purple);background:#f2f0ff;color:#432fae}
+.volumes a[aria-current] b{color:white;background:var(--purple)}
+.volumes+.hero,.volumes+.subhead{margin-top:0}
+.volumes+.subhead{margin-top:24px}
+[data-unit="2"] .heroart{object-position:50% 5%}
+[data-unit="2"] .heroink{background:linear-gradient(90deg,#081746 0%,#091945 10%,#09194a99 28%,transparent 51%),linear-gradient(0deg,#07144429,transparent 20%)}
+[data-unit="2"] .cap{gap:8px}
+[data-unit="2"] .hero h1{letter-spacing:-.024em}
+[data-unit="2"] #writing{min-height:224px}
+.prevdraft{margin:14px 0;padding:10px 16px;background:#f4f4ff;border-radius:12px}
+.prevdraft p,blockquote,.manuscript p,.samplecopy{white-space:pre-wrap;overflow-wrap:anywhere}
+.prevdraft summary{font-weight:750;color:#43379c}
+.prevdraft p{margin:10px 0}
+.draftbar{display:flex;justify-content:space-between;gap:4px;margin-top:8px;flex-wrap:wrap}
+.draftbar+textarea{margin-top:6px}
+@media(min-width:1051px){[data-unit="2"] .lessonnav{grid-template-columns:repeat(14,1fr)}}
+@media(max-width:860px){
+ .volumes{gap:10px;margin:15px 0}
+ .volumes a{gap:10px;padding:8px 11px}
+ .volumes a>div{align-items:start;flex-direction:column;gap:2px;font-size:.97rem}
+ .volumes a img{width:56px;height:49px}
+ .volumes b{font-size:.74rem;padding:1px 6px}
+}
+@media(max-width:650px){
+ .volumes a img{display:none}
+ .volumes a{padding:9px 11px;gap:3px;position:relative;border-radius:12px}
+ .volumes a>div{font-size:clamp(.78rem,3.65vw,.95rem);gap:4px}
+ .volumes a>svg{position:absolute;right:9px;top:9px;width:17px;height:17px}
+ .volumes{margin:13px 0;gap:8px}
+}
+@media(max-width:550px){
+ [data-unit="2"] .heroink{background:linear-gradient(0deg,#071644 0%,#071644 35%,#07164488 51%,transparent 69%)}
+ [data-unit="2"] .heroart{object-position:88% 22%}
+ [data-unit="2"] .cap{font-size:clamp(12px,3.35vw,14px)}
+ [data-unit="2"] .cap span{font-size:12px}
+ .draftbar .linkbtn{font-size:.91rem}
+}
+@media(max-width:365px){.volumes a{padding:8px 7px}.volumes a>div{font-size:12px}}
+@media print{.worksheet.manuscript{break-inside:auto}.manuscript p{line-height:2;white-space:pre-wrap}.manuscript h1{overflow-wrap:anywhere;break-inside:auto}.worksheet{overflow-wrap:anywhere}}
+.shortcheck summary{font-weight:800;color:#4532b2}
+.shortcheck>p{margin:10px 0}
+.shortcheck fieldset{min-width:0;border:0;padding:0;margin:17px 0 0}
+.shortcheck legend{font-weight:700;margin-bottom:9px}
+.shortcheck fieldset p{padding:7px 0 0;color:#4c4398}
+.shortcheck button[aria-pressed=true]{color:white;background:#5944ce}
+.shortcheck .flex{gap:7px}
 /* 앱 설치 · QR · 저작권 */
 .right{flex-shrink:0;gap:7px}
 .right .teachbtn{white-space:pre}
