@@ -36,8 +36,8 @@ function expandCourse(data){
   voices.push([a,t,b,u])
   stages.push(i===0?'도입':i===lessons.length-1?'마무리':gi===groups.length-2&&groups.length>3?'실천':i<g[1]-1?'탐색':'적용')
   const answers=choices.flatMap((s,j)=>[s,j===right?'“'+note+'” 이 단서와 연결해 보자. '+b+'도 이렇게 생각했어. “'+u+'”':
-    j===(right+1)%3?'“'+s+'”을 뒷받침하는 말이 있는지 다시 찾아봐. '+b+'의 생각도 들어 볼까? “'+u+'”':
-    '“'+note+'” 이 단서를 읽고 ‘'+s+'’이 질문에 맞는지 다시 생각해 봐.'])
+    j===(right+1)%3?'“'+s+'” — 이 선택을 뒷받침하는 말이 있는지 다시 찾아봐. '+b+'의 생각도 들어 볼까? “'+u+'”':
+    '“'+note+'” 이 단서를 읽고 ‘'+s+'’ 쪽을 고른 까닭을 다시 생각해 봐.'])
   return {i,title,skill,g,cover:ids[0],clue:ids[2],ids,clueName:title,fact:note,book,material:g[5],q,answers,right,task,example,check:'‘'+skill+'’ 활동에서 답을 뒷받침하는 구체적인 말이나 행동을 짚는지 살펴보세요. “'+choices[right]+'” 외에 학생이 든 근거도 들어 보세요.'}
  })
  const picks=[0,Math.floor(ep.length*.35),Math.floor(ep.length*.7),ep.length-1]
@@ -93,6 +93,16 @@ function printDraft(){
  document.fonts.ready.then(()=>window.print())
 }
 
+// 교과서의 묶음과 웹앱의 차시별 활동을 분리한다.
+const printVolume='5-'+term+' '+(unit%8<4?'가':'나')
+for(const x of ep){
+ const extra=earlySources[unit+'.'+x.g[0]]
+ if(extra){x.g[5]=extra[0];x.g[6]=extra[1];x.material=extra[0]}
+ x.link=lessonLinks[unit][x.i]
+ const feedbackByChoice=sceneFeedback[unit+'.'+x.i]
+ if(feedbackByChoice)feedbackByChoice.forEach((text,j)=>{x.answers[2*j+1]=text})
+}
+
 // 교과서 활동에 앞서 스스로 풀어 보는 짧은 연습. 선택 결과는 이번 화면에서만 보인다.
 const drills=course?{[totalEpisodes]:['단원 돌아보기','지난 사건에서 찾은 단서를 다시 떠올려 봐.',[0,Math.floor(totalEpisodes/2),totalEpisodes-2].map(i=>{
  const x=ep[i]
@@ -133,5 +143,10 @@ if(unit!==1){
 }
 
 function references(x){
- return x.material?'<details class="readrefs"><summary>교과서 수록 자료와 묶음 활동</summary><p>'+esc(x.material)+'</p><p>'+esc(x.g[6])+'</p></details>':''
+ const span=x.g[0]===x.g[1]?x.g[0]:x.g[0]+'~'+x.g[1]
+ return `<details class="readrefs"><summary>수록 자료와 활동 · ${span}차시</summary>
+ <p>교과서 ${printVolume} ${x.g[2]}쪽 · 지도서 ${x.g[3]}쪽</p>
+ <p>${esc(x.material)}</p><p>${esc(x.g[6])}</p>
+ ${x.link.tip?'<p>'+esc(x.link.tip)+'</p>':''}
+ <small>만화는 창작 이야기입니다. 이번 화에서 볼 쪽과 질문은 수업 흐름에 맞춰 나누었습니다.</small></details>`
 }

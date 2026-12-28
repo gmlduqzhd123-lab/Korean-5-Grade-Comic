@@ -191,3 +191,26 @@ dialog{color:var(--navy);border:none;border-radius:24px;background:white;padding
  [data-year] .covercopy p{font-size:13px}
  [data-year] .covercopy h1{font-size:32px}
 }
+
+/* 장면과 수록 자료 사이에서 말랑이 건네는 질문 */
+.trail{display:flex;gap:15px;margin:18px auto 0;align-items:center;padding:15px 20px;border-radius:18px;background:#fff7d8;color:#232856;border:1px solid #f1d582;word-break:keep-all;overflow-wrap:anywhere}
+.trail .mascot{flex:0 0 42px;width:42px;height:42px}
+.trail b{font-size:.88em;color:#80531a}
+.trail p{margin:3px 0 0;font-weight:650;line-height:1.5;font-size:calc(1rem * var(--fs,1))}
+.trail.speaking{outline:3px solid #7660e7}
+.transfer h3{flex-wrap:wrap}
+.transfer h3 small{font-size:.82rem}
+.transfer h4{font-size:1.08rem;margin:18px 0 5px}
+.transfer p{margin:7px 0}
+.transfer label{display:block;font-weight:750;margin:18px 0 6px}
+.transfer textarea{width:100%;min-height:94px;margin:0 0 4px;line-height:1.55;background:white}
+.transfer small{color:#504491}
+.concept{margin-top:20px;padding:18px;background:#fff;border-radius:16px}
+.concept>b,.concept p b{color:#4936aa}
+.concept button{flex:1;min-height:46px}
+.concept p[role=status]:empty{margin:0}
+.concept p[role=status]:not(:empty){margin-top:14px;padding-top:12px;border-top:1px solid #e6e4f4}
+@media(max-width:540px){.trail{padding:13px;gap:9px;align-items:flex-start}.trail .mascot{flex-basis:33px;height:33px}.transfer h3 small{width:100%;margin-left:28px}.concept{padding:14px}}
+@media print{.worksheet h3{font-size:12pt;margin:3.2mm 0 1mm}.worksheet h1{margin-top:4mm}.worksheet{line-height:1.42}}
+
+.transfer .fiction{color:#594d89;font-size:.9rem;font-weight:650}
