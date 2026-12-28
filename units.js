@@ -1,34 +1,39 @@
 'use strict'
 // 단원마다 주소와 읽기 기록을 분리한다. 기존 주소와 1단원 저장 키는 유지한다.
-const unit=new URLSearchParams(location.search).get('unit')==='2'?2:1
+const requestedUnit=new URLSearchParams(location.search).get('unit')
+const unit=['1','2','3'].includes(requestedUnit)?Number(requestedUnit):1
+const third=unit===3
 const second=unit===2
-const {ep,people,stages,checks,panels,voices,forecast}=second?book2:book1
+const {ep,people,stages,checks,panels,voices,forecast}=[book1,book2,book3][unit-1]
 const totalEpisodes=ep.length,lastEpisode=totalEpisodes-1
 const series=[
  {title:'대화를 나누어요',intro:'무대에서',ending:'사라진 친구',teaser:'내일의 발표회, 하람이가 사라졌다!<br>말풍선 속 단서를 따라 비밀을 밝혀 봐.',standard:'[6국01-03] [6국01-01]',source:'34~69쪽과 교사용 지도서 81~115쪽',assessment:'112~115',alt:'별표 태블릿을 둘러싼 친구들'},
- {title:'체험한 일을 글로 써요',intro:'별섬의',ending:'빈 엽서',teaser:'별섬에 다녀온 다음 날, 빈 엽서가 왔다!<br>우리의 어제를 써서 주인을 찾아 줘.',standard:'[6국04-05] [6국03-03]',source:'70~107쪽과 교사용 지도서 116~153쪽',assessment:'150~153',alt:'등대가 빛나는 섬 앞에서 별 우표가 붙은 엽서를 잡으려는 서아와 친구들'}
+ {title:'체험한 일을 글로 써요',intro:'별섬의',ending:'빈 엽서',teaser:'별섬에 다녀온 다음 날, 빈 엽서가 왔다!<br>우리의 어제를 써서 주인을 찾아 줘.',standard:'[6국04-05] [6국03-03]',source:'70~107쪽과 교사용 지도서 116~153쪽',assessment:'150~153',alt:'등대가 빛나는 섬 앞에서 별 우표가 붙은 엽서를 잡으려는 서아와 친구들'},
+ {title:'발표하고 질문해요',intro:'방송실의',ending:'빈 1분',teaser:'내일 아침, 생방송 도중 소리가 사라진다!<br>모래시계 속 1분의 비밀을 찾아봐.',standard:'[6국06-01] [6국01-03]',source:'108~149쪽과 교사용 지도서 154~191쪽',assessment:'188~191',alt:'마이크를 든 유나와 초록 모래시계를 든 하준이, 친구들이 모인 별빛초 방송실'}
 ]
+const folders=['','star/','radio/']
 const vol=series[unit-1],bookTitle=vol.intro+' '+vol.ending
 const key='fourpanels.v1.'+unit
-const art=n=>imageSource((second?'star/':'')+n)
-const writingMax=second?2000:600
+const art=n=>imageSource(folders[unit-1]+n)
+const writingMax=unit===1?600:2000
 document.title='내일 네 컷 · '+bookTitle
 document.documentElement.dataset.unit=unit
 function shelfNav(sel){
  const suffix=sel==='teach'?'teach/1':sel
  return '<nav class="volumes" aria-label="국어 5학년 1학기 단원 선택">'+series.map((v,i)=>{
  const active=i+1===unit
- const dest=(active?'':i?'?unit=2':'?unit=1')+'#'+(active&&sel==='teach'?'teach/'+(idx+1):suffix)
- return '<a '+(active?'aria-current="page" ':'')+'href="'+dest+'"><img alt="" src="'+imageSource(i?'star/cover':'cover')+'"><div><b>'+(i+1)+'단원</b><span>'+v.title+'</span></div>'+ico(active?'circle-check':'chevron-right',19)+'</a>'
+ const dest=(active?'':'?unit='+(i+1))+'#'+(active&&sel==='teach'?'teach/'+(idx+1):suffix)
+ return '<a '+(active?'aria-current="page" ':'')+'href="'+dest+'"><img alt="" src="'+imageSource(folders[i]+'cover')+'"><div><b>'+(i+1)+'단원</b><span>'+v.title+'</span></div>'+ico(active?'circle-check':'chevron-right',19)+'</a>'
  }).join('')+'</nav>'
 }
 function draftTools(st){
- if(!second)return idx===11&&st.writing[10]?'<blockquote>지난번 고민　'+esc(st.writing[10])+'</blockquote>':''
- const earlier=({5:[4],6:[5],8:[7],9:[7,8],10:[8,9],11:[10],12:[10,11,12],13:[11]})[idx+1]||[]
+ if(unit===1)return idx===11&&st.writing[10]?'<blockquote>지난번 고민　'+esc(st.writing[10])+'</blockquote>':''
+ const before=third?{3:[2],4:[2,3],5:[4],6:[4,5],8:[7],10:[9],11:[4,8],12:[11],13:[12]}:{5:[4],6:[5],8:[7],9:[7,8],10:[8,9],11:[10],12:[10,11,12],13:[11]}
+ const earlier=before[idx+1]||[]
  const notes=earlier.map(n=>st.writing[n-1]?.trim()?'<details class="prevdraft"><summary>'+n+'화에서 쓴 글 · '+ep[n-1].skill+'</summary><p>'+esc(st.writing[n-1])+'</p>'+btn('reuse:'+n,'plus','내 글에 이어 붙이기','linkbtn')+'</details>':'').join('')
- return notes+(guideForms[idx] ? '<div class="draftbar">'+btn('outline','notebook-pen','글쓰기 틀 넣기','linkbtn')+([5,10,12].includes(idx)?btn('manuscript','printer',idx===12?'내 안내장 인쇄':'내 글 인쇄','linkbtn'):'')+'</div>':'')
+ return notes+(guideForms[idx] ? '<div class="draftbar">'+btn('outline','notebook-pen',third?'준비 카드 넣기':'글쓰기 틀 넣기','linkbtn')+((third?[3,4,5,6,7,8,9,10,11,12]:[5,10,12]).includes(idx)?btn('manuscript','printer',third?'발표 카드 인쇄':idx===12?'내 안내장 인쇄':'내 글 인쇄','linkbtn'):'')+'</div>':'')
 }
-const guideForms={
+const guideForms=third?broadcastForms:{
  4:'언제, 누구와\n\n가장 기억나는 순간\n\n그때 든 생각\n',
  5:'제목\n\n처음\n\n가운데\n\n끝\n',
  7:'여정\n\n견문\n\n감상\n',
@@ -48,12 +53,12 @@ function printDraft(){
  const text=$('#writing').value.trim()
  if(!text){tell('먼저 제목과 내용을 적어 보세요.');$('#writing').focus();return}
  const [title,...lines]=text.split('\n')
- $('#paper').innerHTML='<article class="worksheet manuscript"><b>내일 네 컷　·　2단원　·　'+(idx+1)+'차시</b><h1>'+esc(title)+'</h1><hr><p>'+esc(lines.join('\n'))+'</p></article>'
+ $('#paper').innerHTML='<article class="worksheet manuscript"><b>내일 네 컷　·　'+unit+'단원　·　'+(idx+1)+'차시</b><h1>'+esc(title)+'</h1><hr><p>'+esc(lines.join('\n'))+'</p></article>'
  document.fonts.ready.then(()=>window.print())
 }
 
 // 교과서 활동에 앞서 스스로 풀어 보는 짧은 연습. 선택 결과는 이번 화면에서만 보인다.
-const drills={
+const drills=third?radioDrills:{
  3:['며칠일까?','말하는 날을 오늘로 두고 골라 봐.',[
    ['어제보다 하루 더 앞선 날',['모레','그저께','글피'],1,'오늘에서 이틀을 거슬러 올라가.'],
    ['내일의 다음 날',['모레','글피','어제'],0,'오늘에서 이틀 뒤를 가리켜.'],
@@ -71,7 +76,7 @@ const drills={
  ]]
 }
 function drillMarkup(){
- const d=second&&drills[idx+1]
+ const d=unit!==1&&drills[idx+1]
  if(!d)return ''
  return '<details class="quizcard shortcheck"><summary>'+d[0]+' · 더 연습하기</summary><p>'+d[1]+'</p>'+d[2].map(([line,options],r)=>
  '<fieldset><legend>'+line+'</legend><div class="flex wrap">'+options.map((t,c)=>btn('drill:'+(r*3+c),null,t,'soft',t,'aria-pressed="false"')).join('')+'</div><p role="status"></p></fieldset>').join('')+'</details>'
@@ -82,8 +87,8 @@ function answerDrill(i,el){
  row.querySelector('p').textContent=(i%3===answer?'맞았어! ':'다시 골라 봐. ')+why
 }
 
-if(second){
- document.documentElement.dataset.qrUrl='https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=2'
+if(unit!==1){
+ document.documentElement.dataset.qrUrl='https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit='+unit
  document.documentElement.dataset.qrName='내일 네 컷 · '+bookTitle
- document.documentElement.dataset.qrSrc='qr-star.svg'
+ document.documentElement.dataset.qrSrc=third?'qr-radio.svg':'qr-star.svg'
 }

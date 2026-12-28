@@ -10,7 +10,7 @@ const a=(href,label,cl='')=>`<a href="#${href}" class="${cl}">${label}</a>`
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const tag=(text,icon='')=>`<span class="tag">${icon?ico(icon,16):''}${text}</span>`
 const img=(n,cls='')=>`<img src="${art(n)}" class="${cls}" alt="${esc(panels[n-1]?.[3]||vol.alt)}">`
-function fresh(){return {last:null,page:{},read:{},done:{},book:{},clues:{},choices:{},writing:{},rewrites:{},check:{},large:0,style:'auto',list:false,work:(second?[4,8,21,42]:[1,7,8,12]).map(n=>({n,t:''})),title:second?'나의 별섬 여행':'내가 만드는 네 컷'}}
+function fresh(){return {last:null,page:{},read:{},done:{},book:{},clues:{},choices:{},writing:{},rewrites:{},check:{},large:0,style:'auto',list:false,work:(third?[2,5,37,42]:second?[4,8,21,42]:[1,7,8,12]).map(n=>({n,t:''})),title:third?'내가 만드는 별빛 방송':second?'나의 별섬 여행':'내가 만드는 네 컷'}}
 let state=fresh(),safe=true
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'));localStorage.setItem(key,JSON.stringify(state))}catch{safe=false}
 let demo=fresh(),route='',idx=0,step=0,project=false,hidden=false,revealed=new Set(),noteTab=0,activeCell=0,galleryPage=0,editId=0,flash,filter='all'
@@ -62,7 +62,7 @@ function readerHead(x,task=false){
 function frame(n,x){
  const [who,t,fx,alt]=panels[n-1],rewrite=mode().rewrites[n],mute=hidden&&!revealed.has(n), clue=n===x.clue
  return `<article class="frame" data-n="${n}"><div class="artbox"><button class="panelpic" data-a="zoom:${n}" aria-label="${esc(alt)} 확대">${img(n)}${fx?`<em class="fx" aria-hidden="true">${fx}</em>`:''}</button>
- <div class="picturetools">${n===4||n===(second?78:83)?btn('forecast','sparkles','네 컷 예고','findit'):''}${clue?btn('clue','search',mode().clues[idx]?'단서 확인':'단서 발견','findit'):''}${btn('zoom:'+n,'zoom-in','','zoom','그림 확대')}</div></div>
+ <div class="picturetools">${n===4||n===(third?73:second?78:83)?btn('forecast','sparkles','네 컷 예고','findit'):''}${clue?btn('clue','search',mode().clues[idx]?'단서 확인':'단서 발견','findit'):''}${btn('zoom:'+n,'zoom-in','','zoom','그림 확대')}</div></div>
  <div class="bubble"><div class="say"><b>${rewrite?'내 대사 · ':''}${who}</b>${btn('edit:'+n,'pencil-line','','tiny','말풍선 고쳐 쓰기')}</div>
  ${mute?btn('reveal:'+n,'message-circle','눌러서 대사 보기','unmask'):`<p>${esc(rewrite||t)}</p>`}</div></article>`
 }
@@ -85,9 +85,9 @@ function pov(j){
 function timeCard(){
  const s=mode()
  modal('오후 3시 33분 · 내일의 네 컷',`<div class="forecast">${forecast.map(([label,n,line],j)=>{
- const req=(second?[0,6,11,0]:[0,5,10,0])[j],opened=!req||s.read[req-1]||project&&idx>=req
+ const req=(third?[0,7,12,0]:second?[0,6,11,0]:[0,5,10,0])[j],opened=!req||s.read[req-1]||project&&idx>=req
  return '<div><div class="secret">'+(opened?img(n):'<div>'+ico('lock-keyhole',28)+'<br>'+req+'화 읽고 열기</div>')+'</div><p><b>'+label+'</b> '+(opened?line:'아직 비밀이야!')+'</p></div>'
- }).join('')}</div><div class="assignment"><strong>어떤 일이 벌어질까?</strong><p>${second?'엽서는 누구에게 보내는 걸까? 이야기를 읽으면서 엽서에 그림이 하나씩 생기는 까닭을 찾아봐.':'처음 본 장면과 마지막 화를 비교해 봐. 그림 속에서 본 사실은 그대로인데 우리가 생각한 까닭은 어떻게 달라졌을까?'}</p></div>`,'wide')
+ }).join('')}</div><div class="assignment"><strong>어떤 일이 벌어질까?</strong><p>${third?'마이크가 조용해지는 동안 누가 무엇을 하고 있을까? 화면에서 본 단서와 내가 짐작한 일을 나눠 봐.':second?'엽서는 누구에게 보내는 걸까? 이야기를 읽으면서 엽서에 그림이 하나씩 생기는 까닭을 찾아봐.':'처음 본 장면과 마지막 화를 비교해 봐. 그림 속에서 본 사실은 그대로인데 우리가 생각한 까닭은 어떻게 달라졌을까?'}</p></div>`,'wide')
 }
 function clue(){
  const x=ep[idx],s=mode();s.clues[idx]=1;save()
@@ -109,17 +109,17 @@ function jump(){
 function feedback(){
  const x=ep[idx],choice=mode().choices[idx],ok=choice===x.right
  if(choice==null)return ''
- return `<div class="result ${ok?'ok':'again'}" role="status">${img(second?(ok?x.ids.at(-1):x.cover):(ok?[5,18,18,24,28,34,40,48,53,57,66,72,81]:[6,11,16,21,27,35,38,47,47,55,62,64,74])[idx])}<div><strong>${ok?'단서와 잘 맞아!':'잠깐, 다른 단서도 볼까?'}</strong><p>${x.answers[2*choice+1]}</p>${btn('retry','rotate-ccw','선택 다시 하기','linkbtn')}</div></div>`
+ return `<div class="result ${ok?'ok':'again'}" role="status">${img(unit!==1?(ok?x.ids.at(-1):x.cover):(ok?[5,18,18,24,28,34,40,48,53,57,66,72,81]:[6,11,16,21,27,35,38,47,47,55,62,64,74])[idx])}<div><strong>${ok?'단서와 잘 맞아!':'잠깐, 다른 단서도 볼까?'}</strong><p>${x.answers[2*choice+1]}</p>${btn('retry','rotate-ccw','선택 다시 하기','linkbtn')}</div></div>`
 }
 function detail(){
  const x=ep[idx],st=mode()
- return readerHead(x,true)+`<main id="main" class="quest"><div class="flex wrap">${tag(num(idx)+'화 · 탐정 활동','search')}<b>${x.title}</b></div><div class="quizcard">
+ return readerHead(x,true)+`<main id="main" class="quest"><div class="flex wrap">${tag(num(idx)+'화 · 탐정 활동','search')}<b>${x.title}</b></div>${radioPanel()}<div class="quizcard">
  <div class="flex start"><div class="scene">${img(x.clue)}${btn('clue','search','단서 살펴보기','soft')}</div><section class="questions"><h2>${x.q}</h2>
  ${repeat(3,j=>`<button class="answer ${st.choices[idx]===j?'chosen':''}" data-a="answer:${j}" aria-pressed="${st.choices[idx]===j}"><b>${j+1}</b>${x.answers[2*j]}</button>`)}</section></div>
  <div id="feedback">${feedback()}</div></div>
  <div class="assignment"><h3>${ico('book-open')} 교과서로 이어 읽기 <small>${x.g[2]}쪽</small></h3><p>${x.book}</p></div>
  ${drillMarkup()}
- <section class="quizcard"><h3>${ico('pencil-line')} ${second && idx===12?'안내장 만들기':second && [5,10].includes(idx)?'내 글 완성하기':'내 생각 남기기'}</h3><label for="writing">${x.task}</label>
+ <section class="quizcard"><h3>${ico('pencil-line')} ${third && [3,4,5,10,11].includes(idx)?'발표 카드 만들기':second && idx===12?'안내장 만들기':second && [5,10].includes(idx)?'내 글 완성하기':'내 생각 남기기'}</h3><label for="writing">${x.task}</label>
  ${draftTools(st)}
  <textarea id="writing" placeholder="말로 나눠도 좋아요. 이름이나 개인 정보는 적지 마세요." maxlength="${writingMax}">${esc(st.writing[idx])}</textarea><div class="flex between"><small id="saved">${project?'시연 중 · 기기에 저장하지 않아요':safe?'이 브라우저에 자동 저장돼요':'현재 창에만 남아요'}</small>${btn('sample','lightbulb','예시 보기','linkbtn')}</div>
  ${idx===lastEpisode?'<hr><h3>스스로 확인해요</h3>'+checks.map((c,j)=>`<label class="checkrow"><input type="checkbox" data-self="${j}" ${st.check[j]?'checked':''}>${c}</label>`).join(''):''}
@@ -130,7 +130,7 @@ function finish(){
  if(st.choices[idx]!==x.right){tell(st.choices[idx]==null?'먼저 탐정 질문에서 답을 골라 보세요.':'단서를 다시 읽고 다른 답을 골라 보세요.');$('.questions').scrollIntoView({block:'center'});return}
  st.done[idx]=1;st.read[idx]=1;save()
  let total=count(st.done), next=idx===lastEpisode?ep.find(y=>!st.done[y.i])?.i:idx+1
- modal(project?'수업 활동 완료':total===totalEpisodes?totalEpisodes+'화 모두 해결했어!':num(idx)+'화 활동 완료',`<div class="endcard">${img(idx===lastEpisode?(second?83:82):x.clue)}<h2>${x.skill}</h2><p>${project?'시연 기록은 학생 수첩에 남지 않아요.':total===totalEpisodes?'이제 너만의 결말을 네 컷으로 만들어 볼까?':total+'개의 활동을 마쳤어. 다음 이야기도 만나 보자!'}</p><div class="actions">${a(project?'teach/'+(idx+1):'notes',project?'수업안으로':'사건 수첩','soft')}${!project&&total===totalEpisodes?a('studio','네 컷 만들기 '+ico('arrow-right'),'primary'):next!=null?a(rpath(next),num(next)+'화 읽기 '+ico('arrow-right'),'primary'):''}</div></div>`)
+ modal(project?'수업 활동 완료':total===totalEpisodes?totalEpisodes+'화 모두 해결했어!':num(idx)+'화 활동 완료',`<div class="endcard">${img(idx===lastEpisode?(unit===1?82:83):x.clue)}<h2>${x.skill}</h2><p>${project?'시연 기록은 학생 수첩에 남지 않아요.':total===totalEpisodes?'이제 너만의 결말을 네 컷으로 만들어 볼까?':total+'개의 활동을 마쳤어. 다음 이야기도 만나 보자!'}</p><div class="actions">${a(project?'teach/'+(idx+1):'notes',project?'수업안으로':'사건 수첩','soft')}${!project&&total===totalEpisodes?a('studio','네 컷 만들기 '+ico('arrow-right'),'primary'):next!=null?a(rpath(next),num(next)+'화 읽기 '+ico('arrow-right'),'primary'):''}</div></div>`)
 }
 function notes(){
  return page(`<div class="subhead"><div><h1>사건 수첩</h1><p>읽은 이야기와 내가 찾아낸 단서를 모았어.</p></div><div class="flex wrap">${btn('forecast','sparkles','네 컷 예고','primary')}${btn('journal','download','기록 내려받기','soft')}</div></div><div class="stats">${[['book-open','읽은 이야기',count(state.read),'화'],['search','발견한 단서',count(state.clues),'개'],['badge-check','마친 활동',count(state.done),'개']].map(([ic,t,c,u])=>`<div>${ico(ic,23)}<span>${t}</span><strong>${c}<small> / ${totalEpisodes}${u}</small></strong></div>`).join('')}</div>
@@ -144,9 +144,11 @@ function notes(){
  }).join('')||'<p class="empty">아직 이곳에 모은 기록이 없어요. '+a('home','책장으로 가기','linkbtn')+'</p>'}</div>`)
 }
 const timings=['5분','10분','15분','10분']
-function stagesFor(x){if(second)return [['도입','그림과 제목을 살펴보고 자기 경험을 떠올립니다. '+x.q],['만화 읽기',x.clueName+' 장면에서 멈추고 두 사람의 생각을 비교합니다. '+x.fact],['교과서 활동',x.book],['쓰기와 나눔',x.task+' 서로의 글에서 가장 생생한 표현을 짚어 줍니다.']];return [['도입','말풍선을 가리고 그림에서 확인한 사실을 한 가지씩 말합니다. '+x.q],['만화 읽기',x.clueName+' 장면에서 멈추고 근거를 묻습니다. '+x.fact],['교과서 활동',x.book],['짝 대화와 정리',x.task+' 서로 답을 듣고 생각이 달라진 부분을 나눕니다.']]}
+function stagesFor(x){
+ if(third)return [['도입','이번 장면에서 내가 궁금한 점을 떠올립니다. '+x.q],['만화 읽기',x.clueName+' 장면을 보며 친구들이 서로 다른 생각을 한 까닭을 이야기합니다. '+x.fact],['교과서 활동',x.book],['적용과 나눔',x.task+([5,11].includes(idx)?' 탐정 활동의 1분 타이머로 발표 시간을 가늠합니다.':idx===12?' 1분 관찰 후 말, 글, 그림 중 한 가지로 질문을 나눕니다.':' 짝과 서로의 말을 듣고 궁금한 점을 한 가지씩 묻습니다.')]]
+ if(second)return [['도입','그림과 제목을 살펴보고 자기 경험을 떠올립니다. '+x.q],['만화 읽기',x.clueName+' 장면에서 멈추고 두 사람의 생각을 비교합니다. '+x.fact],['교과서 활동',x.book],['쓰기와 나눔',x.task+' 서로의 글에서 가장 생생한 표현을 짚어 줍니다.']];return [['도입','말풍선을 가리고 그림에서 확인한 사실을 한 가지씩 말합니다. '+x.q],['만화 읽기',x.clueName+' 장면에서 멈추고 근거를 묻습니다. '+x.fact],['교과서 활동',x.book],['짝 대화와 정리',x.task+' 서로 답을 듣고 생각이 달라진 부분을 나눕니다.']]}
 function teach(){
- const x=ep[idx],g=x.g,minutes=second&&[5,10,12].includes(idx)?['5분','5분','22분','8분']:timings
+ const x=ep[idx],g=x.g,minutes=third&&[4,5,9,10,11].includes(idx)?['4분','6분','18분','12분']:second&&[5,10,12].includes(idx)?['5분','5분','22분','8분']:timings
  return page(`<div class="subhead"><div><h1>선생님 모드</h1><p>국어 5-1　·　${unit}. ${vol.title}　·　${vol.standard}</p></div>${btn('printall','printer','활동지 '+totalEpisodes+'장 인쇄','soft')}</div>
  <div class="lessonnav">${ep.map(y=>a('teach/'+(y.i+1),(y.i+1)+'차시',idx===y.i?'picked':'soft')).join('')}</div>
  <section class="plan"><div class="planintro"><div>${tag((idx+1)+'차시　'+stages[idx])}<h2>${x.title}</h2><p>${mapping(x)}</p>
@@ -159,10 +161,10 @@ function teach(){
 function printPages(sel){
  $('#paper').innerHTML=sel.map(x=>`<div class="worksheet"><div class="between flex"><b>내일 네 컷　·　국어 5-1　·　${unit}단원　·　${x.i+1}차시</b>이름 __________________</div><h1>${x.title}</h1><p>${x.skill}　·　교과서 ${x.g[2]}쪽</p><hr>
  <div class="wpic">${img(x.clue)}<div><h3>1. 장면을 보고 골라요</h3><p>${x.q}</p>${repeat(3,j=>'<p>○ '+x.answers[j*2]+'</p>')}</div></div>
- <h3>2. 어떤 단서가 있었나요?</h3><p>${second?'그림이나 대사에서 찾은 단서와 그 답을 고른 까닭을 적어 보세요.':'말, 표정, 행동과 상황 가운데 답을 고른 근거를 적어 보세요.'}</p><div class="ruled"><div></div><div></div></div>
+ <h3>2. 어떤 단서가 있었나요?</h3><p>${unit!==1?'그림이나 대사에서 찾은 단서와 그 답을 고른 까닭을 적어 보세요.':'말, 표정, 행동과 상황 가운데 답을 고른 근거를 적어 보세요.'}</p><div class="ruled"><div></div><div></div></div>
  <h3>3. 교과서를 펼쳐요</h3><p>${x.book}</p><div class="ruled"><div></div><div></div></div>
  <h3>4. 내 생각을 쓰고 짝과 나눠요</h3><p>${x.task}</p><div class="ruled longline"><div></div><div></div><div></div></div>
- <p>${second?'□ 때가 드러나는 표현　　□ 보고 들은 일과 내 생각　　□ 내 글 다시 읽기':'□ 끝까지 듣기　　□ 마음 헤아리기　　□ 근거를 들어 짐작하기'}</p></div>`).join('')
+ <p>${third?'□ 자료 고른 까닭　　□ 듣는 사람 살피기　　□ 목적에 맞게 질문하기':second?'□ 때가 드러나는 표현　　□ 보고 들은 일과 내 생각　　□ 내 글 다시 읽기':'□ 끝까지 듣기　　□ 마음 헤아리기　　□ 근거를 들어 짐작하기'}</p></div>`).join('')
  Promise.all([document.fonts.ready,...all('#paper img').map(v=>v.decode())]).then(()=>window.print()).catch(()=>tell('인쇄용 그림을 준비하지 못했어요.'))
 }
 function studio(){
@@ -285,7 +287,7 @@ document.addEventListener('click',async ev=>{
  const [act,arg]=el.dataset.a.split(':'),i=Number(arg),x=ep[idx],s=mode()
  if(act!=='speech')stopSpeech()
  switch(act){
- case 'about':modal('작품 정보',`<div class="padded"><h3>내일 네 컷 · ${bookTitle}</h3><p>2022 개정 초등 국어 5-1 ${unit}단원과 연결해 만든 창작 만화 ${totalEpisodes}화, ${panels.length}컷입니다. 표지와 삽화에는 이미지 생성 도구를 활용했습니다.</p><p>교육부 국정 『국어 5-1 (가)』 ${vol.source}을 참고했습니다. 교과서 지문과 듣기 원본은 수업용 도서에서 열어 주세요.</p><p>목소리는 기기의 한국어 음성 합성 기능을 사용합니다. 기기와 설치한 음성에 따라 발음이 다를 수 있습니다. ${second?'별섬은 이야기 속 가상 장소입니다. 안내장 활동은 내가 다녀온 실제 장소로 해 보세요.':'소리의 길이는 69쪽 발음 기호와 선생님의 시범으로 확인하세요.'}</p><details><summary>글꼴 및 아이콘 이용 허락</summary><pre>${esc(licenses)}</pre></details></div>`);break
+ case 'about':modal('작품 정보',`<div class="padded"><h3>내일 네 컷 · ${bookTitle}</h3><p>2022 개정 초등 국어 5-1 ${unit}단원과 연결해 만든 창작 만화 ${totalEpisodes}화, ${panels.length}컷입니다. 표지와 삽화에는 이미지 생성 도구를 활용했습니다.</p><p>교육부 국정 『국어 5-1 (가)』 ${vol.source}을 참고했습니다. 교과서 지문과 듣기 원본은 수업용 도서에서 열어 주세요.</p><p>목소리는 기기의 한국어 음성 합성 기능을 사용합니다. 기기와 설치한 음성에 따라 발음이 다를 수 있습니다. ${third?'별빛반 설문 수치와 숲속 이야기는 창작 예시입니다. 발표와 관찰 타이머는 녹음하지 않습니다.':second?'별섬은 이야기 속 가상 장소입니다. 안내장 활동은 내가 다녀온 실제 장소로 해 보세요.':'소리의 길이는 69쪽 발음 기호와 선생님의 시범으로 확인하세요.'}</p><details><summary>글꼴 및 아이콘 이용 허락</summary><pre>${esc(licenses)}</pre></details></div>`);break
  case 'close':dlg.close();break
  case 'settings':settings();break
  case 'cast':cast();break
@@ -310,6 +312,7 @@ document.addEventListener('click',async ev=>{
  case 'full':try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{tell('이 브라우저에서는 전체 화면을 지원하지 않아요.')}break
  case 'answer':case 'retry':if(act==='retry')delete s.choices[idx];else s.choices[idx]=i;save();refresh();if(act==='answer')$('#feedback').scrollIntoView({block:'nearest',behavior:'smooth'});else $('.questions').scrollIntoView({block:'nearest'});break
  case 'reuse':appendDraft(s.writing[i-1]||'');break
+ case 'minute':openMinute();break
  case 'drill':answerDrill(i,el);break
  case 'outline':appendDraft(guideForms[idx]);break
  case 'manuscript':printDraft();break
