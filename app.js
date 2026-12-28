@@ -25,9 +25,9 @@ const dlg=$('#modal')
 function modal(name,html,cl=''){dlg.className=cl;dlg.innerHTML=`<div class="mhead"><h2 id="dlgname">${name}</h2>${btn('close','x','','icon','닫기')}</div>`+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function go(hash){if(location.hash==='#'+hash)render();else location.hash=hash}
 function header(sel){
- return `<header class="head"><div class="bound topbar">${logo}<nav>${[['home','book-open','만화 책장'],['notes','notebook-pen','사건 수첩'],['studio','panels-top-left','네 컷 만들기']].map(([p,ic,t])=>a(p,ico(ic)+t,p===sel?'current':'')).join('')}</nav><div class="right">${a('teach/'+(idx+1),ico('graduation-cap',21)+'<span>선생님 모드</span>',sel==='teach'?'teachbtn picked':'teachbtn')}${btn('settings','settings','','icon','설정')}</div></div></header>`
+ return `<header class="head"><div class="bound topbar">${logo}<nav>${[['home','book-open','만화 책장'],['notes','notebook-pen','사건 수첩'],['studio','panels-top-left','네 컷 만들기']].map(([p,ic,t])=>a(p,ico(ic)+t,p===sel?'current':'')).join('')}</nav><div class="right">${a('teach/'+(idx+1),ico('graduation-cap',21)+'<span>선생님<span class="mode"> 모드</span></span>',sel==='teach'?'teachbtn picked':'teachbtn')}<button type="button" class="teachbtn ys" data-ys-install aria-label="앱 설치"><span class="pic">📲 </span><span class="wide">앱 </span>설치</button><button type="button" class="teachbtn ys" data-qr aria-label="QR 코드로 접속"><span class="pic">📱 </span>QR</button>${btn('settings','settings','','icon','설정')}</div></div></header>`
 }
-const page=(body,sel=route)=>header(sel)+`<main class="bound" id="main">${safe?'':'<div class="alert">이 창에서만 기록돼요. 창을 닫기 전에 사건 수첩을 내려받으세요.</div>'}${body}</main><footer>내일 네 컷 <i></i> 초등 국어 5-1　·　1. 대화를 나누어요 ${btn('about','info','작품 정보','linkbtn')}</footer>`
+const page=(body,sel=route)=>header(sel)+`<main class="bound" id="main">${safe?'':'<div class="alert">이 창에서만 기록돼요. 창을 닫기 전에 사건 수첩을 내려받으세요.</div>'}${body}</main><footer>내일 네 컷 <i></i> 초등 국어 5-1　·　1. 대화를 나누어요 ${btn('about','info','작품 정보','linkbtn')}<p class="credit">© 2026 엽쌤. All rights reserved. · <a href="https://gmlduqzhd123-lab.github.io/YScode/">엽쌤의 다른 앱 보기 →</a></p></footer>`
 function bmark(i){return btn('mark:'+i,'bookmark','',state.book[i]?'mark active':'mark',state.book[i]?'책갈피 해제':'책갈피 추가','aria-pressed="'+!!state.book[i]+'"')}
 function home(){
  let l=state.last, link=l==null?'read/1/0':state.done[l]&&l<12&&!state.done[l+1]?'read/'+(l+2)+'/0':state.page[l]==='task'?'task/'+(l+1):'read/'+(l+1)+'/'+(state.page[l]||0)
@@ -338,5 +338,6 @@ matchMedia('(max-width:720px)').addEventListener('change',()=>{if(['read','show'
 if('speechSynthesis'in window)window.speechSynthesis.getVoices()
 window.addEventListener('hashchange',render)
 window.addEventListener('pagehide',stopSpeech)
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{})
 window.addEventListener('afterprint',()=>$('#paper').replaceChildren())
 render()

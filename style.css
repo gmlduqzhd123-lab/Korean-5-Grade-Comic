@@ -20,3 +20,14 @@ dialog{color:var(--navy);border:none;border-radius:24px;background:white;padding
 
 .forecast{display:grid;grid-template-columns:1fr 1fr;gap:15px}.secret{aspect-ratio:4/3;display:grid;place-items:center;color:white;background:radial-gradient(circle at 15% 15%,#354184,#151838);border:2px solid var(--navy);border-radius:12px;overflow:hidden;text-align:center}.forecast p{padding:7px 2px 0;font-size:.94rem}.forecast b{color:var(--purple);margin-right:6px}.thought{background:#f1effe;line-height:1.55;border-radius:14px;font-size:1.05rem;padding:13px 16px}#voices .tabs{margin:12px 0}#voices .tabs button{flex:1}.cluepic img{aspect-ratio:1.6}.quote{font-size:1.06rem}.mhead h2{font-size:1.25rem}.castlist>div:nth-child(3) img{object-position:center 26%}
 @media print{.ruled,.ruled.longline{height:auto;background:none}.ruled>div{height:10mm;border-bottom:1px solid #a2a3ad}.ruled{margin-bottom:5mm}.worksheet h3{margin-top:6mm}.wpic h3{margin-top:0}.worksheet h1{font-size:22pt}}
+/* 앱 설치 · QR · 저작권 */
+.right{flex-shrink:0;gap:7px}
+.right .teachbtn{white-space:pre}
+.ys{background:#fff;border:1px solid #dbdeec;gap:0;padding-inline:13px}
+.credit{width:100%;margin:8px 0 0;text-align:center}
+.credit a{display:inline;color:inherit;text-decoration:underline;font-weight:inherit}
+@media(max-width:1050px){.right .teachbtn{font-size:.86rem;padding-inline:9px}.right .teachbtn .wide{display:none}.right{gap:4px}}
+@media(max-width:880px){.right .teachbtn>svg,.right .teachbtn .mode{display:none}}
+@media(max-width:550px){.right .teachbtn{font-size:.8rem;padding:6px 7px}.right .icon{width:34px;height:37px}.logo b{font-size:23px}.mascot{width:36px}.logo{gap:3px}}
+@media(max-width:380px){.right .teachbtn{padding:6px}.logo b{font-size:20px}.mascot{width:30px}}
+@media(max-width:350px){.right .ys .pic{display:none}}
