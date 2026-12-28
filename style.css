@@ -138,3 +138,56 @@ dialog{color:var(--navy);border:none;border-radius:24px;background:white;padding
 .volumes{align-items:stretch}
 .volumes a>div span{text-wrap:balance}
 @media(min-width:551px){[data-unit="3"] .hero .spark{right:-.72em;top:-.16em}}
+/* 학기 전환과 단원별 책장 */
+.library{margin:20px 0}
+.libtop,.near,.semesters,.near a{display:flex;align-items:center}
+.libtop{justify-content:space-between;gap:6px}
+.semesters{padding:4px;background:#ececf7;border-radius:14px}
+.semesters a,.near a{padding:7px 17px;font-weight:800;font-size:.96rem;border-radius:10px;line-height:1.4}
+.semesters a[aria-current]{background:#302669;color:#fff;box-shadow:0 2px 5px #22194c30}
+.near a{gap:4px;color:#48446b;padding-inline:10px}
+.near a:hover,.semesters a:not([aria-current]):hover{background:#dedcf6}
+.library .volumes{margin:12px 0 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.library .volumes a{padding:7px;gap:10px;line-height:1.2;min-width:0;border-radius:12px}
+.library .volumes a img{display:block;width:52px;height:43px;border-radius:8px;object-position:center}
+.library .volumes a>div{font-size:.93rem;line-height:1.28;gap:4px}
+.library .volumes b{font-size:.75rem}
+.library .volumes a>div span{line-height:1.32;word-break:keep-all}
+.library+.hero,.library+.subhead{margin-top:0}
+[data-year] .heroart{width:68%;height:100%;object-position:center 43%}
+[data-year] .heroink{background:linear-gradient(90deg,#101945 0%,#101945 32%,#101945e8 36%,#10194566 50%,transparent 70%)}
+[data-year] .covercopy h1{font-size:clamp(46px,5.1vw,74px)}
+[data-year] .covercopy p{font-size:clamp(15px,1.45vw,19px)}
+[data-year] .covercopy .cap{flex-wrap:wrap}
+.readrefs{line-height:1.65;margin:12px 0;padding:13px 16px;background:#f4f3ff;border-radius:13px;color:#302761}
+.readrefs summary{cursor:pointer;font-weight:750}
+.readrefs p{margin:.6em 0}
+@media(max-width:1030px){
+ .library .volumes a img{display:none}
+ .library .volumes a{padding:10px}
+ [data-year] .covercopy h1{font-size:clamp(39px,5vw,55px)}
+ [data-year] .heroink{background:linear-gradient(90deg,#101945 32%,#101945bf 44%,transparent 76%)}
+}
+@media(max-width:720px){
+ .library{margin:12px 0}
+ .library .volumes{gap:5px;margin-top:9px}
+ .library .volumes a{padding:7px 2px;border-radius:9px;text-align:center;justify-content:center;align-items:center}
+ .library .volumes a>div{font-size:13px;gap:3px;align-items:center;justify-content:center}
+ .library .volumes a>div span{display:none}
+ .library .volumes a b{font-size:14px;background:none;color:inherit;padding:3px}
+ .library .volumes a[aria-current]{background:#5b46c5;color:white}
+ .semesters a,.near a{font-size:14px;padding:6px 11px}
+ .near a{padding:6px 5px;gap:1px}
+ [data-year] .hero{height:465px}
+ [data-year] .heroart{width:100%;height:62%;top:0;object-position:center 35%}
+ [data-year] .heroink{background:linear-gradient(0deg,#101945 0%,#101945 39%,#101945ac 49%,transparent 68%)}
+ [data-year] .covercopy h1{font-size:clamp(35px,9vw,43px)}
+ [data-year] .covercopy p{font-size:14px}
+ [data-year] .covercopy .cap{font-size:12px}
+}
+@media(max-width:375px){
+ .near a{font-size:12px}
+ .semesters a{padding:6px 8px}
+ [data-year] .covercopy p{font-size:13px}
+ [data-year] .covercopy h1{font-size:32px}
+}

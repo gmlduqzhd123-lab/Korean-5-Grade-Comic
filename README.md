@@ -1,16 +1,45 @@
 # 내일 네 컷
 
-초등학교 5학년 1학기 국어 1~3단원과 함께 읽는 창작 만화입니다. 40화, 252컷의 이야기에서 단서를 찾고 직접 대사를 써 보세요.
+2022 개정 초등 국어 5학년 1·2학기 전 단원을 담은 창작 학습 만화입니다. 독서와 매체를 포함해 학기마다 8개 단원, 102화씩 총 **204화 908컷**입니다. 1학기 1~3단원은 기존 40화 252컷을 유지하며 나머지 13개 단원은 사건, 단서, 인물의 생각, 이어지는 행동으로 구성한 164화 656컷입니다.
+
+[만화 책장](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/)에서 학기를 바꾼 뒤 단원을 선택하세요. **이전 단원**과 **다음 단원**은 교과서 순서대로 이동합니다. 처음부터 읽을 때는 [1학기 독서](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0)에서 시작하세요. 각 단원의 QR 버튼으로 그 단원의 주소를 공유할 수 있습니다.
+
+## 1학기
 
 | 단원 | 만화책 | 학생용 | 선생님 모드 |
 | --- | --- | --- | --- |
+| 독서 · 책을 읽고 함께 이야기해요 | [금빛 고양이의 빨간 문](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0) · 10화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0#read/1/0) | [10차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0#teach/1) |
 | 1. 대화를 나누어요 | [무대에서 사라진 친구](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/) · 13화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/#read/1/0) | [13차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/#teach/1) |
 | 2. 체험한 일을 글로 써요 | [별섬의 빈 엽서](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=2) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=2#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=2#teach/1) |
 | 3. 발표하고 질문해요 | [방송실의 빈 1분](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=3) · 13화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=3#read/1/0) | [13차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=3#teach/1) |
+| 매체 · 필요한 정보를 찾아요 | [하늘을 나는 노란 초대장](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=4) · 10화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=4#read/1/0) | [10차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=4#teach/1) |
+| 4단원 · 대상을 설명해요 | [그림자 극장의 거인 토끼](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=5) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=5#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=5#teach/1) |
+| 5단원 · 의논하며 토의해요 | [비 오는 날의 빈 우산꽂이](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=6) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=6#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=6#teach/1) |
+| 6단원 · 작품을 즐겨요 | [달을 실은 종이배](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=7) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=7#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=7#teach/1) |
+
+## 2학기
+
+| 단원 | 만화책 | 학생용 | 선생님 모드 |
+| --- | --- | --- | --- |
+| 독서 · 여러 가지 형태의 책을 읽어요 | [우주 정거장의 작은 밭](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=8) · 10화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=8#read/1/0) | [10차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=8#teach/1) |
+| 1단원 · 작품에 대한 의견을 나누어요 | [밤기차의 마지막 승객](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=9) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=9#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=9#teach/1) |
+| 2단원 · 올바른 문장으로 글을 써요 | [빵 터진 우리 반 소식](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=10) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=10#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=10#teach/1) |
+| 3단원 · 표준어와 방언을 알아봐요 | [소라에 담긴 그날의 목소리](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=11) · 12화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=11#read/1/0) | [12차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=11#teach/1) |
+| 매체 · 판단하며 이용해요 | [초록 분수의 수상한 사진](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=12) · 10화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=12#read/1/0) | [10차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=12#teach/1) |
+| 4단원 · 의견을 조정해요 | [두 동아리와 옥상 열쇠](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=13) · 13화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=13#read/1/0) | [13차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=13#teach/1) |
+| 5단원 · 추론하며 읽어요 | [자전거포의 파란 장갑](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=14) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=14#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=14#teach/1) |
+| 6단원 · 작품을 감상해요 | [마지막 등대와 은빛 나방](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=15) · 15화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=15#read/1/0) | [15차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=15#teach/1) |
+
+## 수업에서 활용하기
+
+- 학생은 만화에서 단서를 수집하고 인물의 생각을 비교합니다. 탐정 활동에서 답을 고르고 피드백을 확인한 뒤 짧은 글로 자기 생각을 남깁니다. 사건 수첩과 네 컷 만들기에서 작성한 글과 대사를 다시 활용합니다.
+- 선생님 모드에서 차시별 목표, 교과서·지도서 쪽수, 40분 수업 예시, 발문, 예시 답안과 관찰할 점을 확인합니다. 수업 화면의 시연 내용은 학생 기록과 분리됩니다. 단원 전체 또는 한 차시만 인쇄할 수 있습니다.
+- 교육부 국정 『국어 5-1 (가)·(나)』, 『국어 5-2 (가)·(나)』와 각 학기 교사용 지도서를 참고했습니다. 여러 차시가 같은 쪽수와 목표를 공유하면 해당 범위를 표시합니다. 묶음 안의 차시별 활동 배분과 제목, 만화 사건과 자료, 발문과 시간은 수업용으로 재구성했습니다. 수록 작품 원문과 듣기 자료는 교과서에서 확인해 주세요.
+- 주소의 숫자는 고정된 책 번호입니다. 1학기는 0~7, 2학기는 8~15이며, 각 학기 독서와 매체도 한 권으로 셉니다. 기존 기본 주소는 1학기 1단원입니다.
 
 ![방송실의 빈 1분 표지](art/radio/cover.webp)
 
-## 3단원 수업 흐름
+## 1학기 3단원 수업 흐름
 
 첫 생방송을 하루 앞둔 별빛초 방송부. 내일의 예고에서 마이크가 1분 동안 조용해집니다. 유나와 친구들은 화면에 남은 단서를 찾아 자료를 고르고, 친구의 말을 끝까지 들어 봅니다.
 
@@ -31,7 +60,7 @@
 
 ![별섬의 빈 엽서 표지](art/star/cover.webp)
 
-## 2단원 수업 흐름
+## 1학기 2단원 수업 흐름
 
 별섬에서 돌아온 다음 날, 친구들에게 빈 엽서가 도착합니다. 사진과 메모를 엮어 여행 이야기를 완성하고 엽서를 받을 친구를 찾아갑니다.
 
@@ -51,7 +80,7 @@
 - 6·11·13화에서 경험한 일, 기행문, 여행지 안내장을 인쇄할 수 있습니다.
 - 기록과 네 컷 작품은 단원마다 분리됩니다. 설정에서 현재 단원의 기록만 저장하거나 불러옵니다.
 
-## 1단원 수업 흐름
+## 1학기 1단원 수업 흐름
 
 ### 학생용 기능
 
@@ -78,7 +107,7 @@
 
 ## 앱 설치와 QR
 
-책장·사건 수첩·네 컷 만들기·선생님 모드의 맨 윗줄에서 **앱 설치**와 **QR**을 누를 수 있습니다. QR은 선택한 단원의 책장으로 연결됩니다. 처음 접속해 세 단원의 그림을 모두 저장한 뒤에는 인터넷 없이도 읽을 수 있습니다. 장면 수나 파일 이름을 바꾸면 [sw.js](sw.js)의 목록과 버전도 함께 고칩니다.
+책장·사건 수첩·네 컷 만들기·선생님 모드의 맨 윗줄에서 **앱 설치**와 **QR**을 누를 수 있습니다. QR은 선택한 단원의 책장으로 연결됩니다. 처음 접속해 두 학기 전체 그림을 모두 저장한 뒤에는 인터넷 없이도 읽을 수 있습니다. 장면 수나 파일 이름을 바꾸면 [sw.js](sw.js)의 목록과 버전도 함께 고칩니다.
 
 ## 실행과 수정
 
@@ -89,9 +118,10 @@ python -m http.server 8000 --bind 127.0.0.1
 ~~~
 
 - `story.js`에는 1단원, `star.js`에는 2단원, `broadcast.js`에는 3단원의 대사와 학습 활동이 있습니다. `radio.js`에서 3단원 발표 카드, 그래프와 타이머를 관리합니다.
+- `year.js`에서 나머지 13개 단원의 원고와 교육과정 연결 정보를 관리합니다. `units.js`의 `expandCourse`에서 각 차시의 배열을 읽어 화면에 필요한 정보로 바꿉니다.
 - `units.js`는 단원 전환과 글쓰기 도구를, `app.js`는 읽기, 수첩, 수업 화면, 네 컷 만들기를 담당합니다.
 - `style.css`에서 반응형 화면과 인쇄 레이아웃을 조정합니다.
-- `art/`에는 이미지 생성 도구로 제작한 표지 세 장과 252개 장면이 있습니다.
+- `art/`에는 표지, 사건별 삽화, 단서 카드와 등장인물 표정 그림이 있습니다. 표지와 삽화는 이미지 생성 도구를 활용했으며 일부 표정 그림은 여러 차시에서 함께 사용합니다.
 - Pretendard, 주아체, Lucide 아이콘의 이용 조건은 [licenses](licenses/)에 있습니다.
 
 ## 기록 관리
