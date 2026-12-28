@@ -15,24 +15,33 @@ const key='fourpanels.v1.'+unit
 const writingMax=unit===1?600:2000
 function expandCourse(data){
  const {lessons,groups,alts}=data,panels=[],voices=[],stages=[],images={}
- const ep=lessons.map(([gi,title,skill,first,note,reply,last,q,choices,right,task,example,opening,ending,portrait,book],i)=>{
-  const g=groups[gi],ids=[1,2,3,4].map(n=>4*i+n)
+ const ep=lessons.map(([gi,title,skill,first,note,reply,last,q,choices,right,task,example,opening,ending,book],i)=>{
+  const g=groups[gi],ids=[]
+  const [lead,replyAlt,action,lastAlt,...encore]=newScenes[unit][i]
+  const add=(scene,file)=>{
+   const id=panels.push(scene)
+   ids.push(id)
+   images[id]=folder(unit)+file
+  }
   const spoken=s=>[s.slice(0,s.indexOf(' ')),s.slice(s.indexOf(' ')+1)]
   const [a,t]=spoken(first),[b,u]=spoken(reply),[d,w]=spoken(last)
-  panels.push([a,t,'',alts[opening-1]],['말랑',q,'','수첩에 남겨진 단서. '+note],[b,u,'',b+'의 표정과 몸짓'],[d,w,'',alts[ending-1]])
-  images[ids[0]]=folder(unit)+'a'+opening
-  images[ids[1]]=folder(unit)+'n'+(i+1)
-  images[ids[2]]=portrait
-  images[ids[3]]=folder(unit)+'b'+ending
+  const base=i*4
+  add([a,t,'',alts[opening-1]],'a'+opening)
+  add(lead,'s'+(base+1))
+  add(['단서 수첩',note,'',alts[ending-1]],'b'+ending)
+  add([b,u,'',replyAlt],'s'+(base+2))
+  add(action,'s'+(base+3))
+  add([d,w,'',lastAlt],'s'+(base+4))
+  encore.forEach((scene,j)=>add(scene,'s'+(base+5+j)))
   voices.push([a,t,b,u])
   stages.push(i===0?'도입':i===lessons.length-1?'마무리':gi===groups.length-2&&groups.length>3?'실천':i<g[1]-1?'탐색':'적용')
   const answers=choices.flatMap((s,j)=>[s,j===right?'“'+note+'” 이 단서와 연결해 보자. '+b+'도 이렇게 생각했어. “'+u+'”':
     j===(right+1)%3?'“'+s+'”을 뒷받침하는 말이 있는지 다시 찾아봐. '+b+'의 생각도 들어 볼까? “'+u+'”':
     '“'+note+'” 이 단서를 읽고 ‘'+s+'’이 질문에 맞는지 다시 생각해 봐.'])
-  return {i,title,skill,g,cover:ids[0],clue:ids[1],ids,clueName:title,fact:note,book,material:g[5],q,answers,right,task,example,check:'‘'+skill+'’ 활동에서 답을 뒷받침하는 구체적인 말이나 행동을 짚는지 살펴보세요. “'+choices[right]+'” 외에 학생이 든 근거도 들어 보세요.'}
+  return {i,title,skill,g,cover:ids[0],clue:ids[2],ids,clueName:title,fact:note,book,material:g[5],q,answers,right,task,example,check:'‘'+skill+'’ 활동에서 답을 뒷받침하는 구체적인 말이나 행동을 짚는지 살펴보세요. “'+choices[right]+'” 외에 학생이 든 근거도 들어 보세요.'}
  })
  const picks=[0,Math.floor(ep.length*.35),Math.floor(ep.length*.7),ep.length-1]
- const forecast=picks.map((i,j)=>[['처음','발견','전환','내일'][j],j===3?ep[i].ids[3]:ep[i].cover,ep[i].title])
+ const forecast=picks.map((i,j)=>[['처음','발견','전환','내일'][j],j===3?ep[i].ids.at(-1):ep[i].cover,ep[i].title])
  const people=Object.fromEntries(Object.entries(book1.people).map(([name,[,full,quote,bio]],i)=>[name,['cast/r'+i+'-3',full,quote,name==='하람'?'그림과 이야기를 좋아해. 조용히 관찰하다가 새로운 방법을 떠올려.':bio]]))
  return {ep,panels,voices,stages,forecast,people,checks:data.checks.map(s=>'‘'+s+'’에서 내가 해 본 일을 예로 들어 말할 수 있다.'),images,picks}
 }
@@ -87,7 +96,7 @@ function printDraft(){
 // 교과서 활동에 앞서 스스로 풀어 보는 짧은 연습. 선택 결과는 이번 화면에서만 보인다.
 const drills=course?{[totalEpisodes]:['단원 돌아보기','지난 사건에서 찾은 단서를 다시 떠올려 봐.',[0,Math.floor(totalEpisodes/2),totalEpisodes-2].map(i=>{
  const x=ep[i]
- return [x.title+' · '+x.fact+'　'+x.q,[x.answers[0],x.answers[2],x.answers[4]],x.right,panels[x.ids[2]-1][1]]
+ return [x.title+' · '+x.fact+'　'+x.q,[x.answers[0],x.answers[2],x.answers[4]],x.right,panels[x.ids[3]-1][1]]
 })]}:third?radioDrills:{
  3:['며칠일까?','말하는 날을 오늘로 두고 골라 봐.',[
    ['어제보다 하루 더 앞선 날',['모레','그저께','글피'],1,'오늘에서 이틀을 거슬러 올라가.'],
