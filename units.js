@@ -5,7 +5,13 @@ const unit=/^(?:[0-9]|1[0-5])$/.test(requestedUnit)?Number(requestedUnit):1
 const third=unit===3,second=unit===2,course=yearCourses[unit]
 const term=unit<8?1:2
 const labelOf=i=>['독서','1단원','2단원','3단원','매체','4단원','5단원','6단원'][i%8]
-const label=labelOf(unit),unitName=term+'학기 '+label
+// 각 학기 (가)는 독서와 1~3단원, (나)는 매체와 4~6단원이다.
+// URL과 저장 기록은 계속 기존 단원 번호를 사용한다.
+const volumeStart=i=>i-i%4
+const partOf=i=>i%8<4?'가':'나'
+const volumeOf=i=>'5-'+(i<8?1:2)+' ('+partOf(i)+')'
+const printVolume=volumeOf(unit),volumeName='국어 '+printVolume
+const label=labelOf(unit),unitName=volumeName+' '+label
 const series={...yearMeta,1:{title:'대화를 나누어요',intro:'무대에서',ending:'사라진 친구',teaser:'내일의 발표회, 하람이가 사라졌다!<br>말풍선 속 단서를 따라 비밀을 밝혀 봐.',standard:'[6국01-03] [6국01-01]',source:'34~69쪽과 교사용 지도서 81~115쪽',assessment:'112~115',alt:'별표 태블릿을 둘러싼 친구들'},
  2:{title:'체험한 일을 글로 써요',intro:'별섬의',ending:'빈 엽서',teaser:'별섬에 다녀온 다음 날, 빈 엽서가 왔다!<br>우리의 어제를 써서 주인을 찾아 줘.',standard:'[6국04-05] [6국03-03]',source:'70~107쪽과 교사용 지도서 116~153쪽',assessment:'150~153',alt:'등대가 빛나는 섬 앞에서 별 우표가 붙은 엽서를 잡으려는 서아와 친구들'},
  3:{title:'발표하고 질문해요',intro:'방송실의',ending:'빈 1분',teaser:'내일 아침, 생방송 도중 소리가 사라진다!<br>모래시계 속 1분의 비밀을 찾아봐.',standard:'[6국06-01] [6국01-03]',source:'108~149쪽과 교사용 지도서 154~191쪽',assessment:'188~191',alt:'마이크를 든 유나와 초록 모래시계를 든 하준이, 친구들이 모인 별빛초 방송실'}}
@@ -48,19 +54,35 @@ function expandCourse(data){
 const {ep,people,stages,checks,panels,voices,forecast,images,picks}=course?expandCourse(course):[book1,book2,book3][unit-1]
 const totalEpisodes=ep.length,lastEpisode=totalEpisodes-1
 const art=n=>imageSource(typeof n==='string'&&n.startsWith('cast/')?n:images?.[n]||folder(unit)+n)
-document.title='내일 네 컷 · '+bookTitle
+document.title='내일 네 컷 · '+unitName+' · '+bookTitle
+document.documentElement.dataset.volume=partOf(unit)
 document.documentElement.dataset.unit=unit
 if(course)document.documentElement.dataset.year='full'
 function shelfNav(sel){
  const dest=i=>(i===unit?'':'?unit='+i)+'#'+(sel==='teach'?'teach/'+(i===unit?idx+1:1):sel)
- const row=Array.from({length:8},(_,j)=>{
-  const i=8*(term-1)+j,active=i===unit
-  return '<a '+(active?'aria-current="page" ':'')+'aria-label="'+labelOf(i)+' '+series[i].title+'" href="'+dest(i)+'"><img alt="" src="'+imageSource(folder(i)+'cover')+'"><div><b>'+labelOf(i)+'</b><span>'+series[i].title+'</span></div></a>'
+ const start=volumeStart(unit),first=(term-1)*8
+ const terms=[1,2].map(t=>`<a ${term===t?'aria-current="true" ':''}href="${dest(t===term?unit:8*(t-1))}">${t}학기</a>`).join('')
+ const books=[first,first+4].map(i=>{
+  const current=start===i,range=i===first?'독서 · 1~3단원':'매체 · 4~6단원'
+  return `<a ${current?'aria-current="true" ':''}href="${dest(current?unit:i)}" aria-label="국어 ${volumeOf(i)} · ${range}">${ico('book-open',18)}<strong>국어 (${partOf(i)})</strong><span>${range}</span></a>`
  }).join('')
- const terms=[1,2].map(t=>'<a '+(term===t?'aria-current="page" ':'')+'href="'+dest(t===term?unit:8*(t-1))+'">'+t+'학기</a>').join('')
- return '<div class="library"><div class="libtop"><nav aria-label="학기 선택" class="semesters">'+terms+'</nav><div class="near">'+(unit?'<a href="'+dest(unit-1)+'" aria-label="이전 단원">'+ico('chevron-left',18)+'이전 단원</a>':'')+(unit<15?'<a href="'+dest(unit+1)+'" aria-label="다음 단원">다음 단원'+ico('chevron-right',18)+'</a>':'')+'</div></div><nav class="volumes" aria-label="'+term+'학기 단원 선택">'+row+'</nav></div>'
+ const row=Array.from({length:4},(_,j)=>{
+  const i=start+j
+  return `<a ${i===unit?'aria-current="page" ':''}aria-label="국어 ${volumeOf(i)} · ${labelOf(i)} ${series[i].title}" href="${dest(i)}"><img alt="" src="${imageSource(folder(i)+'cover')}"><div><b>${labelOf(i)}</b><span>${series[i].title}</span></div></a>`
+ }).join('')
+ const near=dir=>{
+  const i=unit+dir
+  if(!series[i])return ''
+  const word=dir<0?'이전 단원':'다음 단원'
+  const title=word+' · 국어 '+volumeOf(i)+' '+labelOf(i)+' '+series[i].title
+  return `<a href="${dest(i)}" aria-label="${title}" title="${title}">${dir<0?ico('chevron-left',18):''}${word}${dir>0?ico('chevron-right',18):''}</a>`
+ }
+ return `<div class="library"><div class="libtop">
+  <nav aria-label="학기 선택" class="semesters">${terms}</nav>
+  <nav aria-label="${term}학기 교과서 선택" class="bookparts">${books}</nav>
+  <div class="near">${near(-1)}${near(1)}</div></div>
+  <nav class="volumes" aria-label="${volumeName} 단원 선택">${row}</nav></div>`
 }
-
 
 function draftTools(st){
  if(unit===1)return idx===11&&st.writing[10]?'<blockquote>지난번 고민　'+esc(st.writing[10])+'</blockquote>':''
@@ -94,7 +116,6 @@ function printDraft(){
 }
 
 // 교과서의 묶음과 웹앱의 차시별 활동을 분리한다.
-const printVolume='5-'+term+' '+(unit%8<4?'가':'나')
 for(const x of ep){
  const extra=earlySources[unit+'.'+x.g[0]]
  if(extra){x.g[5]=extra[0];x.g[6]=extra[1];x.material=extra[0]}
@@ -136,16 +157,16 @@ function answerDrill(i,el){
  row.querySelector('p').textContent=(i%3===answer?'맞았어! ':'다시 골라 봐. ')+why
 }
 
+document.documentElement.dataset.qrName='내일 네 컷 · '+unitName+' · '+vol.title
 if(unit!==1){
  document.documentElement.dataset.qrUrl='https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit='+unit
- document.documentElement.dataset.qrName='내일 네 컷 · '+bookTitle
  document.documentElement.dataset.qrSrc=course?'qr-'+unit+'.svg':third?'qr-radio.svg':'qr-star.svg'
 }
 
 function references(x){
  const span=x.g[0]===x.g[1]?x.g[0]:x.g[0]+'~'+x.g[1]
  return `<details class="readrefs"><summary>수록 자료와 활동 · ${span}차시</summary>
- <p>교과서 ${printVolume} ${x.g[2]}쪽 · 지도서 ${x.g[3]}쪽</p>
+ <p>${volumeName} ${x.g[2]}쪽 · 지도서 ${x.g[3]}쪽</p>
  <p>${esc(x.material)}</p><p>${esc(x.g[6])}</p>
  ${x.link.tip?'<p>'+esc(x.link.tip)+'</p>':''}
  <small>만화는 창작 이야기입니다. 이번 화에서 볼 쪽과 질문은 수업 흐름에 맞춰 나누었습니다.</small></details>`

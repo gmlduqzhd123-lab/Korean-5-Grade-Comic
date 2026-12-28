@@ -2,9 +2,9 @@
 
 2022 개정 초등 국어 5학년 1·2학기 전 단원을 담은 창작 학습 만화입니다. 독서와 매체를 포함해 학기마다 8개 단원, 102화씩 총 **204화 1,314컷**입니다. 기존 1학기 1~3단원은 40화 252컷입니다. 나머지 13개 단원은 164화 1,062컷으로 일반 차시는 6컷, 각 단원의 마지막 차시는 12컷입니다.
 
-[만화 책장](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/)에서 학기를 바꾼 뒤 단원을 선택하세요. **이전 단원**과 **다음 단원**은 교과서 순서대로 이동합니다. 처음부터 읽을 때는 [1학기 독서](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0)에서 시작하세요. 각 단원의 QR 버튼으로 그 단원의 주소를 공유할 수 있습니다.
+[만화 책장](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/)에서 학기와 **국어 (가)** 또는 **국어 (나)**를 고르면 해당 권의 네 단원이 보입니다. (가)는 독서와 1~3단원, (나)는 매체와 4~6단원입니다. 기존 단원 주소와 QR 코드는 해당 권으로 바로 연결됩니다. **이전 단원**과 **다음 단원**은 교과서 순서대로 이동합니다. 처음부터 읽을 때는 [1학기 독서](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0)에서 시작하세요. 각 단원의 QR 버튼으로 그 단원의 주소를 공유할 수 있습니다.
 
-## 1학기
+## [국어 5-1 (가)](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0)
 
 | 단원 | 만화책 | 학생용 | 선생님 모드 |
 | --- | --- | --- | --- |
@@ -12,12 +12,17 @@
 | 1. 대화를 나누어요 | [무대에서 사라진 친구](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/) · 13화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/#read/1/0) | [13차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/#teach/1) |
 | 2. 체험한 일을 글로 써요 | [별섬의 빈 엽서](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=2) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=2#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=2#teach/1) |
 | 3. 발표하고 질문해요 | [방송실의 빈 1분](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=3) · 13화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=3#read/1/0) | [13차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=3#teach/1) |
+
+## [국어 5-1 (나)](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=4)
+
+| 단원 | 만화책 | 학생용 | 선생님 모드 |
+| --- | --- | --- | --- |
 | 매체 · 필요한 정보를 찾아요 | [하늘을 나는 노란 초대장](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=4) · 10화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=4#read/1/0) | [10차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=4#teach/1) |
 | 4단원 · 대상을 설명해요 | [그림자 극장의 거인 토끼](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=5) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=5#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=5#teach/1) |
 | 5단원 · 의논하며 토의해요 | [비 오는 날의 빈 우산꽂이](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=6) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=6#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=6#teach/1) |
 | 6단원 · 작품을 즐겨요 | [달을 실은 종이배](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=7) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=7#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=7#teach/1) |
 
-## 2학기
+## [국어 5-2 (가)](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=8)
 
 | 단원 | 만화책 | 학생용 | 선생님 모드 |
 | --- | --- | --- | --- |
@@ -25,6 +30,11 @@
 | 1단원 · 작품에 대한 의견을 나누어요 | [밤기차의 마지막 승객](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=9) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=9#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=9#teach/1) |
 | 2단원 · 올바른 문장으로 글을 써요 | [빵 터진 우리 반 소식](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=10) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=10#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=10#teach/1) |
 | 3단원 · 표준어와 방언을 알아봐요 | [소라에 담긴 그날의 목소리](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=11) · 12화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=11#read/1/0) | [12차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=11#teach/1) |
+
+## [국어 5-2 (나)](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=12)
+
+| 단원 | 만화책 | 학생용 | 선생님 모드 |
+| --- | --- | --- | --- |
 | 매체 · 판단하며 이용해요 | [초록 분수의 수상한 사진](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=12) · 10화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=12#read/1/0) | [10차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=12#teach/1) |
 | 4단원 · 의견을 조정해요 | [두 동아리와 옥상 열쇠](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=13) · 13화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=13#read/1/0) | [13차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=13#teach/1) |
 | 5단원 · 추론하며 읽어요 | [자전거포의 파란 장갑](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=14) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=14#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=14#teach/1) |
