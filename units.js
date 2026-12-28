@@ -26,9 +26,9 @@ function expandCourse(data){
   const spoken=s=>[s.slice(0,s.indexOf(' ')),s.slice(s.indexOf(' ')+1)]
   const [a,t]=spoken(first),[b,u]=spoken(reply),[d,w]=spoken(last)
   const base=i*4
-  add([a,t,'',alts[opening-1]],'a'+opening)
+  add([a,t,'',alts[i][0]],'a'+opening)
   add(lead,'s'+(base+1))
-  add(['단서 수첩',note,'',alts[ending-1]],'b'+ending)
+  add(['단서 수첩',note,'',alts[i][1]],'b'+ending)
   add([b,u,'',replyAlt],'s'+(base+2))
   add(action,'s'+(base+3))
   add([d,w,'',lastAlt],'s'+(base+4))

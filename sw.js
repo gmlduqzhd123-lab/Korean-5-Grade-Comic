@@ -1,12 +1,12 @@
 // 인터넷이 있으면 항상 새 파일을 쓰고, 없을 때만 저장해 둔 파일을 쓴다.
 // 처음 열 때 두 학기 표지와 그림을 모두 저장해 인터넷 없이도 끝까지 읽을 수 있다.
 // 같은 주소의 다른 앱과 캐시 저장소를 함께 쓰므로 이 앱의 캐시만 지운다.
-const CACHE = 'four-panels-v5';
+const CACHE = 'four-panels-v6';
 const CACHE_PREFIX = 'four-panels-v';
 const newUnits=[0,4,5,6,7,8,9,10,11,12,13,14,15];
-const CORE = ['./scenes.js?v=5','./year.js?v=5', ...newUnits.flatMap(i=>['./qr-'+i+'.svg','./art/v'+i+'/cover.webp']),'./', './manifest.webmanifest', './style.css?v=5', './resources.js?v=5', './story.js?v=5',
+const CORE = ['./scenes.js?v=5','./year.js?v=6', ...newUnits.flatMap(i=>['./qr-'+i+'.svg','./art/v'+i+'/cover.webp']),'./', './manifest.webmanifest', './style.css?v=5', './resources.js?v=5', './story.js?v=5',
   './star.js?v=5', './broadcast.js?v=5', './radio.js?v=5', './qr-radio.svg', './art/radio/cover.webp',
-   './units.js?v=5', './app.js?v=5', './qr-star.svg', './art/star/cover.webp',
+   './units.js?v=6', './app.js?v=5', './qr-star.svg', './art/star/cover.webp',
   './icons/apple-touch-icon.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './ys-install.js', './ys-qr.js', './qr.svg', './icons/icon-192.png', './icons/favicon-32.png',
   './fonts/body.woff2', './fonts/title.woff2', './art/cover.webp'];
@@ -32,8 +32,9 @@ self.addEventListener('install', (event) => {
     const cache = await caches.open(CACHE);
     await cache.addAll(CORE);
     // 이전 판에서 변경되지 않은 그림을 먼저 사용해 다시 내려받는 양을 줄인다.
-    const oldName=CACHE_PREFIX+'4'
-    const old=(await caches.keys()).includes(oldName)?await caches.open(oldName):null
+    const names=await caches.keys()
+    const oldName=[5,4].map(n=>CACHE_PREFIX+n).find(name=>names.includes(name))
+    const old=oldName?await caches.open(oldName):null
     async function saveArt(url){
       const fromOld=old&&await old.match(url)
       if(fromOld?.ok)return cache.put(url,fromOld)
