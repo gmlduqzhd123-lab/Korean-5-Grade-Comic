@@ -59,8 +59,10 @@ function home(){
  <div class="shelf ${state.list?'list':''}">${shown.map(x=>{
  let i=x.i;return `<div class="tile">${a('read/'+(i+1)+'/0',`<div class="thumb">${img(x.cover)}<b>${num(i)}화${course?' · '+x.ids.length+'컷':''}</b>${state.read[i]?'<span class="isRead">'+ico('check',15)+'읽음</span>':''}</div><div class="desc"><h3>${x.title}</h3><p>${stages[i]} <i></i> ${x.skill}</p></div>${ico('chevron-right')}`)}${bmark(i)}</div>`
  }).join('')}</div></section>`)}
+// 책마다 인물이 등장하는 순서가 달라도 소개 그림은 이름에 맞춰 고정한다.
+const castPortrait=Object.fromEntries(Object.keys(book1.people).map((name,i)=>[name,'cast/r'+i+'-3']))
 function cast(){
- modal('별빛초의 친구들',`<div class="castlist">${Object.entries(people).map(([k,[n,name,quote,desc]])=>`<div>${course?'<img alt="'+name+'" src="'+art(n)+'">':img(n)}<section><h3>${name}</h3><strong>“${quote}”</strong><p>${desc}</p></section></div>`).join('')}</div>`,'wide')
+ modal('별빛초의 친구들',`<div class="castlist">${Object.entries(people).map(([k,[,name,quote,desc]])=>`<div><img alt="${esc(name)}" src="${art(castPortrait[k])}"><section><h3>${name}</h3><strong>“${quote}”</strong><p>${desc}</p></section></div>`).join('')}</div>`,'wide')
 }
 function settings(){
  modal('읽기 설정',`<div class="preferences"><h3>만화 읽는 방식</h3><div class="tabs">${[['auto','자동'],['pair','두 컷씩'],['scroll','이어 보기']].map(([v,t])=>btn('style:'+v,null,t,state.style===v?'picked':'soft')).join('')}</div><p>자동은 넓은 화면에서 두 컷씩, 좁은 화면에서 세로로 보여 줘요.</p><h3>말풍선 글자 크기</h3><div class="tabs">${['보통','크게','더 크게'].map((t,i)=>btn('font:'+i,null,t,state.large===i?'picked':'soft')).join('')}</div><p class="fontdemo">너의 이야기를 듣고 싶어.</p><hr><p>${label}의 진도와 글은 현재 브라우저에 따로 저장돼요. 저장·불러오기·지우기는 이 단원에만 적용돼요. 공용 기기에서는 이름과 개인적인 내용을 적지 마세요. 파일 위치를 바꾸거나 사이트 데이터를 지우면 기록이 사라질 수 있어요.</p>${btn('backup','download','기록 저장','soft')} ${btn('import','book-open','기록 불러오기','soft')}<input id="importFile" type="file" accept=".json" hidden><div>${btn('clearprompt','trash-2','이 단원 기록 지우기','linkbtn')}</div></div>`)
