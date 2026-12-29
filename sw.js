@@ -6,7 +6,7 @@ const CACHE_PREFIX = 'four-panels-v';
 const newUnits=[0,4,5,6,7,8,9,10,11,12,13,14,15];
 const covers=['./art/','./art/star/','./art/radio/',...newUnits.map(i=>'./art/v'+i+'/')]
   .flatMap(dir=>[dir+'cover.webp',dir+'compact.webp',dir+'preview.webp']);
-const CORE = [...covers,'./scenes.js?v=11','./year.js?v=11', ...newUnits.map(i=>'./qr-'+i+'.svg'),'./', './manifest.webmanifest', './style.css?v=11', './resources.js?v=11', './story.js?v=11',
+const CORE = [...covers,'./scenes.js?v=11','./year.js?v=11', ...newUnits.map(i=>'./qr-'+i+'.svg'),'./', './manifest.webmanifest', './style.css?v=11.1', './resources.js?v=11', './story.js?v=11',
   './star.js?v=11', './broadcast.js?v=11', './radio.js?v=11', './qr-radio.svg',
    './fieldbook.js?v=11', './units.js?v=11', './app.js?v=11', './qr-star.svg',
   './icons/apple-touch-icon.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
@@ -45,6 +45,8 @@ self.addEventListener('install', (event) => {
     const names=await caches.keys();
     const previous=names.includes(CACHE_PREFIX+'10') ? await caches.open(CACHE_PREFIX+'10') : null;
     async function saveArt(url){
+      // 같은 그림 버전에서 화면 스타일만 갱신할 때는 저장된 파일을 재사용한다.
+      if((await cache.match(url))?.ok)return;
       const version=artVersion(url);
       if(previous && version!==11){
         const saved=await previous.match(url);

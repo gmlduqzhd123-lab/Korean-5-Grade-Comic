@@ -269,6 +269,6 @@ dialog{color:var(--navy);border:none;border-radius:24px;background:white;padding
 .transfer .fiction{color:#594d89;font-size:.9rem;font-weight:650}
 
 /* 읽기와 그림 확대에서만 축소하면서 약해진 선을 보완한다. */
-@media screen and (min-width: 860px), screen and (min-resolution: 1.5dppx) {
+@media screen {
  .panelpic img,.bigpic img{filter:url("#comic-ink")}
 }
