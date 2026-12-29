@@ -9,7 +9,7 @@ const btn=(id,icon,text='',cls='soft',label=text,extra='')=>`<button type="butto
 const a=(href,label,cl='')=>`<a href="#${href}" class="${cl}">${label}</a>`
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const tag=(text,icon='')=>`<span class="tag">${icon?ico(icon,16):''}${text}</span>`
-const img=(n,cls='')=>`<img src="${art(n)}" class="${cls}" alt="${esc(panels[n-1]?.[3]||vol.alt)}">`
+const img=(n,cls='',src=art(n))=>`<img src="${src}" class="${cls}" alt="${esc(panels[n-1]?.[3]||vol.alt)}">`
 // 예전 네 컷판에서 편집한 대사와 학생 만화는 같은 내용의 새 컷으로 옮긴다.
 // 읽기 기록, 쪽수, 단서, 활동지와 책갈피는 차시 기준이므로 그대로 둔다.
 function currentLayout(previous){
@@ -60,7 +60,7 @@ function home(){
  <section class="episodes"><div class="heading"><h2>에피소드 <small>${totalEpisodes}</small></h2><div class="flex tools"><span class="counter"><b>${count(state.read)}</b> / ${totalEpisodes}화 읽음</span><div class="track"><b style="width:${count(state.read)*100/totalEpisodes}%"></b></div>
  ${btn('grid','layout-grid','','icon gridBtn '+(!state.list?'sel':''),'격자로 보기')}${btn('list','list','','icon gridBtn '+(state.list?'sel':''),'목록으로 보기')}</div></div>
  <div class="shelf ${state.list?'list':''}">${shown.map(x=>{
- let i=x.i;return `<div class="tile">${a('read/'+(i+1)+'/0',`<div class="thumb">${img(x.cover)}<b>${num(i)}화${course?' · '+x.ids.length+'컷':''}</b>${state.read[i]?'<span class="isRead">'+ico('check',15)+'읽음</span>':''}</div><div class="desc"><h3>${x.title}</h3><p>${stages[i]} <i></i> ${x.skill}</p></div>${ico('chevron-right')}`)}${bmark(i)}</div>`
+ let i=x.i;return `<div class="tile">${a('read/'+(i+1)+'/0',`<div class="thumb">${img(x.cover,'',imageSource(folder(unit)+'thumb'+(i+1)))}<b>${num(i)}화${course?' · '+x.ids.length+'컷':''}</b>${state.read[i]?'<span class="isRead">'+ico('check',15)+'읽음</span>':''}</div><div class="desc"><h3>${x.title}</h3><p>${stages[i]} <i></i> ${x.skill}</p></div>${ico('chevron-right')}`)}${bmark(i)}</div>`
  }).join('')}</div></section>`)}
 // 책마다 인물이 등장하는 순서가 달라도 소개 그림은 이름에 맞춰 고정한다.
 const castPortrait=Object.fromEntries(Object.keys(book1.people).map((name,i)=>[name,'cast/r'+i+'-3']))

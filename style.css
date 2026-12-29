@@ -267,3 +267,8 @@ dialog{color:var(--navy);border:none;border-radius:24px;background:white;padding
 @media print{.worksheet h3{font-size:12pt;margin:3.2mm 0 1mm}.worksheet h1{margin-top:4mm}.worksheet{line-height:1.42}}
 
 .transfer .fiction{color:#594d89;font-size:.9rem;font-weight:650}
+
+/* 읽기와 그림 확대에서만 축소하면서 약해진 선을 보완한다. */
+@media screen and (min-width: 860px), screen and (min-resolution: 1.5dppx) {
+ .panelpic img,.bigpic img{filter:url("#comic-ink")}
+}

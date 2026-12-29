@@ -1,21 +1,26 @@
 // 인터넷이 있으면 항상 새 파일을 쓰고, 없을 때만 저장해 둔 파일을 쓴다.
 // 처음 열 때 두 학기 표지와 그림을 모두 저장해 인터넷 없이도 끝까지 읽을 수 있다.
 // 같은 주소의 다른 앱과 캐시 저장소를 함께 쓰므로 이 앱의 캐시만 지운다.
-const CACHE = 'four-panels-v10';
+const CACHE = 'four-panels-v11';
 const CACHE_PREFIX = 'four-panels-v';
 const newUnits=[0,4,5,6,7,8,9,10,11,12,13,14,15];
 const covers=['./art/','./art/star/','./art/radio/',...newUnits.map(i=>'./art/v'+i+'/')]
   .flatMap(dir=>[dir+'cover.webp',dir+'compact.webp',dir+'preview.webp']);
-const CORE = [...covers,'./scenes.js?v=10','./year.js?v=10', ...newUnits.map(i=>'./qr-'+i+'.svg'),'./', './manifest.webmanifest', './style.css?v=10', './resources.js?v=10', './story.js?v=10',
-  './star.js?v=10', './broadcast.js?v=10', './radio.js?v=10', './qr-radio.svg',
-   './fieldbook.js?v=10', './units.js?v=10', './app.js?v=10', './qr-star.svg',
+const CORE = [...covers,'./scenes.js?v=11','./year.js?v=11', ...newUnits.map(i=>'./qr-'+i+'.svg'),'./', './manifest.webmanifest', './style.css?v=11', './resources.js?v=11', './story.js?v=11',
+  './star.js?v=11', './broadcast.js?v=11', './radio.js?v=11', './qr-radio.svg',
+   './fieldbook.js?v=11', './units.js?v=11', './app.js?v=11', './qr-star.svg',
   './icons/apple-touch-icon.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './ys-install.js', './ys-qr.js', './qr.svg', './icons/icon-192.png', './icons/favicon-32.png',
   './fonts/body.woff2', './fonts/title.woff2'];
 const SCENES = ['./art/', './art/star/', './art/radio/'].flatMap(folder =>
   Array.from({ length: 84 }, (_, i) => folder + (i + 1) + '.webp'));
 
+const folders=Array.from({length:16},(_,i)=>['./art/v0/','./art/','./art/star/','./art/radio/'][i]||'./art/v'+i+'/')
 const lengths=[10,13,14,13,10,14,14,14,10,14,14,12,10,13,14,15]
+// 책장용 작은 그림은 본문용 큰 그림과 분리한다.
+lengths.forEach((count,i)=>{
+ for(let j=1;j<=count;j++)SCENES.push(folders[i]+'thumb'+j+'.webp')
+})
 for (const i of newUnits) {
  const prefix='./art/v'+i+'/'
  const count=lengths[i]
@@ -29,145 +34,37 @@ for (const i of newUnits) {
 // 여섯 얼굴은 등장인물 소개에서만 쓴다.
 for(let i=0;i<6;i++)SCENES.push('./art/cast/r'+i+'-3.webp')
 
+// 기존 표지, 단서 카드, 인물은 그대로 두고 모든 본문 컷은 새로 받는다.
+const artVersion=path=>/\/(cover|compact|preview)\.webp$/.test(path)?10
+  :/\/(?:n\d+|cast\/r\d+-3)\.webp$/.test(path)?7:11;
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    // 표지와 단원 선택 그림만 새 주소로 받고, 오프라인에서는 원래 경로로 찾는다.
     await cache.addAll(CORE.filter(url=>!url.endsWith('.webp')).map(url=>new Request(url,{cache:'reload'})));
-    for(let i=0;i<covers.length;i+=8){
-      await Promise.all(covers.slice(i,i+8).map(async url=>{
-        const response=await fetch(url+'?v=10');
-        if(!response.ok)throw new Error(url);
-        await cache.put(url,response);
-      }));
-    }
-    // 이전 판에서 변경되지 않은 그림을 먼저 사용해 다시 내려받는 양을 줄인다.
-    const names=await caches.keys()
-    const oldName=[9,8,7,6,5,4].map(n=>CACHE_PREFIX+n).find(name=>names.includes(name))
-    const old=oldName?await caches.open(oldName):null
-    // 같은 파일명으로 새로 그린 삽화는 이전 판에서 복사하지 않는다.
-    const redrawn=new Set([
-      './art/29.webp',
-      './art/5.webp',
-      './art/cast/r5-3.webp',
-      './art/radio/19.webp',
-      './art/radio/56.webp',
-      './art/radio/66.webp',
-      './art/star/18.webp',
-      './art/star/33.webp',
-      './art/v0/a2.webp',
-      './art/v0/a3.webp',
-      './art/v0/b10.webp',
-      './art/v0/s17.webp',
-      './art/v0/s19.webp',
-      './art/v0/s30.webp',
-      './art/v0/s31.webp',
-      './art/v0/s34.webp',
-      './art/v0/s38.webp',
-      './art/v0/s41.webp',
-      './art/v0/s42.webp',
-      './art/v10/a12.webp',
-      './art/v10/a5.webp',
-      './art/v10/b12.webp',
-      './art/v10/b5.webp',
-      './art/v10/s23.webp',
-      './art/v10/s61.webp',
-      './art/v10/s62.webp',
-      './art/v11/a4.webp',
-      './art/v11/b9.webp',
-      './art/v11/s31.webp',
-      './art/v11/s33.webp',
-      './art/v11/s43.webp',
-      './art/v11/s50.webp',
-      './art/v12/a2.webp',
-      './art/v12/a7.webp',
-      './art/v12/s1.webp',
-      './art/v12/s23.webp',
-      './art/v12/s3.webp',
-      './art/v12/s44.webp',
-      './art/v12/s45.webp',
-      './art/v13/a10.webp',
-      './art/v13/a11.webp',
-      './art/v13/a12.webp',
-      './art/v13/a2.webp',
-      './art/v13/a4.webp',
-      './art/v13/a5.webp',
-      './art/v13/a6.webp',
-      './art/v13/a7.webp',
-      './art/v13/a8.webp',
-      './art/v13/a9.webp',
-      './art/v13/s25.webp',
-      './art/v13/s45.webp',
-      './art/v13/s51.webp',
-      './art/v14/a12.webp',
-      './art/v14/a14.webp',
-      './art/v14/a2.webp',
-      './art/v14/a3.webp',
-      './art/v14/a4.webp',
-      './art/v14/a5.webp',
-      './art/v14/a6.webp',
-      './art/v14/a7.webp',
-      './art/v14/a8.webp',
-      './art/v14/a9.webp',
-      './art/v14/b12.webp',
-      './art/v14/b14.webp',
-      './art/v14/s21.webp',
-      './art/v14/s23.webp',
-      './art/v14/s30.webp',
-      './art/v14/s45.webp',
-      './art/v15/a13.webp',
-      './art/v15/a4.webp',
-      './art/v15/b13.webp',
-      './art/v15/b4.webp',
-      './art/v15/s17.webp',
-      './art/v15/s25.webp',
-      './art/v15/s29.webp',
-      './art/v15/s37.webp',
-      './art/v15/s62.webp',
-      './art/v15/s63.webp',
-      './art/v15/s64.webp',
-      './art/v4/a7.webp',
-      './art/v4/b7.webp',
-      './art/v4/s40.webp',
-      './art/v5/a3.webp',
-      './art/v5/a4.webp',
-      './art/v5/b14.webp',
-      './art/v5/s25.webp',
-      './art/v5/s41.webp',
-      './art/v5/s45.webp',
-      './art/v6/s1.webp',
-      './art/v6/s28.webp',
-      './art/v6/s29.webp',
-      './art/v6/s45.webp',
-      './art/v6/s7.webp',
-      './art/v7/a12.webp',
-      './art/v7/b12.webp',
-      './art/v7/s17.webp',
-      './art/v7/s49.webp',
-      './art/v7/s51.webp',
-      './art/v7/s53.webp',
-      './art/v7/s59.webp',
-      './art/v8/s13.webp',
-      './art/v8/s17.webp',
-      './art/v8/s37.webp',
-      './art/v8/s39.webp',
-      './art/v9/b10.webp',
-      './art/v9/b9.webp',
-      './art/v9/s11.webp',
-      './art/v9/s17.webp',
-      './art/v9/s41.webp',
-      './art/v9/s49.webp',
-      './art/v9/s59.webp'
-    ])
+    const names=await caches.keys();
+    const previous=names.includes(CACHE_PREFIX+'10') ? await caches.open(CACHE_PREFIX+'10') : null;
     async function saveArt(url){
-      const fromOld=old&&([9,8,7].some(n=>oldName===CACHE_PREFIX+n)||!redrawn.has(url))&&await old.match(url,{ignoreSearch:true})
-      if(fromOld?.ok)return cache.put(url,fromOld)
-      const response=await fetch(url+'?v=7')
-      if(response.ok)await cache.put(url,response)
+      const version=artVersion(url);
+      if(previous && version!==11){
+        const saved=await previous.match(url);
+        if(saved?.ok)return cache.put(url,saved);
+      }
+      const response=await fetch(url+'?v='+version);
+      if(!response.ok)throw new Error(url);
+      await cache.put(url,response);
     }
-    // 그림 한 장을 못 받아도 설치는 끝낸다. 빠진 그림은 볼 때 저장된다.
-    for (let start = 0; start < SCENES.length; start += 10) {
-      await Promise.allSettled(SCENES.slice(start, start + 10).map(saveArt));
+    // 오프라인용 표지부터 저장하고 본문은 여러 묶음으로 나누어 받는다.
+    for(let i=0;i<covers.length;i+=8){
+      await Promise.all(covers.slice(i,i+8).map(saveArt));
+    }
+    const missing=[];
+    for(let i=0;i<SCENES.length;i+=10){
+      await Promise.all(SCENES.slice(i,i+10).map(url=>saveArt(url).catch(()=>missing.push(url))));
+    }
+    // 일시적인 통신 실패로 본문을 잃지 않도록 한 번 더 받은 뒤 전환한다.
+    for(let i=0;i<missing.length;i+=5){
+      await Promise.all(missing.slice(i,i+5).map(saveArt));
     }
     await self.skipWaiting();
   })());
@@ -186,8 +83,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
   // 표지와 본문 그림의 현재 버전만 경로별로 한 번 저장한다.
   const imageURL=new URL(request.url);
-  const cover=/\/(cover|compact|preview)\.webp$/.test(imageURL.pathname);
-  if(imageURL.pathname.endsWith('.webp') && imageURL.search===(cover?'?v=10':'?v=7')){
+  if(imageURL.pathname.endsWith('.webp') && imageURL.search==='?v='+artVersion(imageURL.pathname)){
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);
       imageURL.search='';
