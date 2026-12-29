@@ -71,7 +71,7 @@ function settings(){
  modal('읽기 설정',`<div class="preferences"><h3>만화 읽는 방식</h3><div class="tabs">${[['auto','자동'],['pair','두 컷씩'],['scroll','이어 보기']].map(([v,t])=>btn('style:'+v,null,t,state.style===v?'picked':'soft')).join('')}</div><p>자동은 넓은 화면에서 두 컷씩, 좁은 화면에서 세로로 보여 줘요.</p><h3>말풍선 글자 크기</h3><div class="tabs">${['보통','크게','더 크게'].map((t,i)=>btn('font:'+i,null,t,state.large===i?'picked':'soft')).join('')}</div><p class="fontdemo">너의 이야기를 듣고 싶어.</p><hr><p>${label}의 진도와 글은 현재 브라우저에 따로 저장돼요. 저장·불러오기·지우기는 이 단원에만 적용돼요. 공용 기기에서는 이름과 개인적인 내용을 적지 마세요. 파일 위치를 바꾸거나 사이트 데이터를 지우면 기록이 사라질 수 있어요.</p>${btn('backup','download','기록 저장','soft')} ${btn('import','book-open','기록 불러오기','soft')}<input id="importFile" type="file" accept=".json" hidden><div>${btn('clearprompt','trash-2','이 단원 기록 지우기','linkbtn')}</div>${'serviceWorker'in navigator?`<hr><h3>인터넷 없이 보기</h3><p id="offlineNote">${offlineNote}</p>${btn('saveart:unit','download','이 단원 저장','soft','이 단원 그림 저장')} ${btn('saveart:all','download','전체 저장','soft','16개 단원 그림 모두 저장')}`:''}</div>`)
 }
 // 그림은 본 장면만 자동으로 저장하고, 단원 전체는 원할 때만 내려받는다.
-let offlineNote='한 번 본 장면은 자동으로 저장돼요. 미리 받으려면 와이파이에서 눌러 주세요. 한 단원은 약 10MB, 전체는 약 180MB예요.',savingArt=false
+let offlineNote='한 번 본 장면은 자동으로 저장돼요. 미리 받으려면 와이파이에서 눌러 주세요. 한 단원은 약 15~24MB, 전체는 약 303MB예요.',savingArt=false
 const noteOffline=txt=>{offlineNote=txt;const el=$('#offlineNote');if(el)el.textContent=txt}
 async function missingArt(only){
  const worker=(await navigator.serviceWorker.ready).active,ch=new MessageChannel()
