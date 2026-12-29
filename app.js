@@ -48,7 +48,10 @@ function home(){
  if(count(state.done)===totalEpisodes)link='read/1/0'
  let shown=ep.filter(x=>filter==='all'||(filter==='book'?state.book[x.i]:!state.read[x.i]))
  return page(`<section class="hero">
- ${img('cover','heroart')}<div class="heroink"></div>
+ <picture>
+  <source media="(max-width:720px) and (max-resolution:1dppx), (max-width:410px) and (max-resolution:1.5dppx)" srcset="${art('compact')}">
+  <img class="heroart" src="${art('cover')}" alt="${esc(vol.alt)}" fetchpriority="high">
+ </picture><div class="heroink"></div>
  <div class="covercopy"><div class="cap"><span>${ico('book-open',16)}${volumeName}</span><b></b>${label}　${vol.title}</div>
  <h1>${vol.intro}<br><em>${vol.ending}</em><svg viewBox="0 0 68 67" class="spark" aria-hidden="true"><g fill="#ffdc4d"><path d="M23 0Q24 23 44 23Q24 25 22 49Q20 26 1 25Q20 23 23 0"/><path d="M53 29Q55 42 67 43Q54 44 53 58Q51 45 40 44Q51 42 53 29"/></g></svg></h1>
  <p>${vol.teaser}</p>

@@ -68,7 +68,7 @@ function shelfNav(sel){
  }).join('')
  const row=Array.from({length:4},(_,j)=>{
   const i=start+j
-  return `<a ${i===unit?'aria-current="page" ':''}aria-label="국어 ${volumeOf(i)} · ${labelOf(i)} ${series[i].title}" href="${dest(i)}"><img alt="" src="${imageSource(folder(i)+'cover')}"><div><b>${labelOf(i)}</b><span>${series[i].title}</span></div></a>`
+  return `<a ${i===unit?'aria-current="page" ':''}aria-label="국어 ${volumeOf(i)} · ${labelOf(i)} ${series[i].title}" href="${dest(i)}"><img alt="" src="${imageSource(folder(i)+'preview')}"><div><b>${labelOf(i)}</b><span>${series[i].title}</span></div></a>`
  }).join('')
  const near=dir=>{
   const i=unit+dir
