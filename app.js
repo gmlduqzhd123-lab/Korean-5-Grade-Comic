@@ -68,7 +68,27 @@ function cast(){
  modal('별빛초의 친구들',`<div class="castlist">${Object.entries(people).map(([k,[,name,quote,desc]])=>`<div><img alt="${esc(name)}" src="${art(castPortrait[k])}"><section><h3>${name}</h3><strong>“${quote}”</strong><p>${desc}</p></section></div>`).join('')}</div>`,'wide')
 }
 function settings(){
- modal('읽기 설정',`<div class="preferences"><h3>만화 읽는 방식</h3><div class="tabs">${[['auto','자동'],['pair','두 컷씩'],['scroll','이어 보기']].map(([v,t])=>btn('style:'+v,null,t,state.style===v?'picked':'soft')).join('')}</div><p>자동은 넓은 화면에서 두 컷씩, 좁은 화면에서 세로로 보여 줘요.</p><h3>말풍선 글자 크기</h3><div class="tabs">${['보통','크게','더 크게'].map((t,i)=>btn('font:'+i,null,t,state.large===i?'picked':'soft')).join('')}</div><p class="fontdemo">너의 이야기를 듣고 싶어.</p><hr><p>${label}의 진도와 글은 현재 브라우저에 따로 저장돼요. 저장·불러오기·지우기는 이 단원에만 적용돼요. 공용 기기에서는 이름과 개인적인 내용을 적지 마세요. 파일 위치를 바꾸거나 사이트 데이터를 지우면 기록이 사라질 수 있어요.</p>${btn('backup','download','기록 저장','soft')} ${btn('import','book-open','기록 불러오기','soft')}<input id="importFile" type="file" accept=".json" hidden><div>${btn('clearprompt','trash-2','이 단원 기록 지우기','linkbtn')}</div></div>`)
+ modal('읽기 설정',`<div class="preferences"><h3>만화 읽는 방식</h3><div class="tabs">${[['auto','자동'],['pair','두 컷씩'],['scroll','이어 보기']].map(([v,t])=>btn('style:'+v,null,t,state.style===v?'picked':'soft')).join('')}</div><p>자동은 넓은 화면에서 두 컷씩, 좁은 화면에서 세로로 보여 줘요.</p><h3>말풍선 글자 크기</h3><div class="tabs">${['보통','크게','더 크게'].map((t,i)=>btn('font:'+i,null,t,state.large===i?'picked':'soft')).join('')}</div><p class="fontdemo">너의 이야기를 듣고 싶어.</p><hr><p>${label}의 진도와 글은 현재 브라우저에 따로 저장돼요. 저장·불러오기·지우기는 이 단원에만 적용돼요. 공용 기기에서는 이름과 개인적인 내용을 적지 마세요. 파일 위치를 바꾸거나 사이트 데이터를 지우면 기록이 사라질 수 있어요.</p>${btn('backup','download','기록 저장','soft')} ${btn('import','book-open','기록 불러오기','soft')}<input id="importFile" type="file" accept=".json" hidden><div>${btn('clearprompt','trash-2','이 단원 기록 지우기','linkbtn')}</div>${'serviceWorker'in navigator?`<hr><h3>인터넷 없이 보기</h3><p id="offlineNote">${offlineNote}</p>${btn('saveart:unit','download','이 단원 저장','soft','이 단원 그림 저장')} ${btn('saveart:all','download','전체 저장','soft','16개 단원 그림 모두 저장')}`:''}</div>`)
+}
+// 그림은 본 장면만 자동으로 저장하고, 단원 전체는 원할 때만 내려받는다.
+let offlineNote='한 번 본 장면은 자동으로 저장돼요. 미리 받으려면 와이파이에서 눌러 주세요. 한 단원은 약 10MB, 전체는 약 180MB예요.',savingArt=false
+const noteOffline=txt=>{offlineNote=txt;const el=$('#offlineNote');if(el)el.textContent=txt}
+async function missingArt(only){
+ const worker=(await navigator.serviceWorker.ready).active,ch=new MessageChannel()
+ return new Promise((ok,no)=>{ch.port1.onmessage=ev=>ok(ev.data);setTimeout(()=>no(Error()),8000);worker.postMessage({type:'missing-art',unit:only},[ch.port2])})
+}
+async function saveArt(all){
+ if(savingArt){tell('그림을 저장하고 있어요. 끝날 때까지 기다려 주세요.');return}
+ const name=all?'전체 단원':unitName;savingArt=true
+ try{
+ const only=all?null:unit,list=await missingArt(only),queue=[...list];let done=0
+ noteOffline(name+' 저장을 준비하고 있어요.')
+ await Promise.all(Array.from({length:6},async()=>{for(let url;url=queue.shift();){try{const res=await fetch(url);await res.arrayBuffer()}catch{}noteOffline(name+' 저장 중 '+(++done)+' / '+list.length+' · 창을 닫지 마세요.')}}))
+ await new Promise(ok=>setTimeout(ok,300))
+ const left=(await missingArt(only)).length
+ noteOffline(left?name+' 그림 '+left+'장을 받지 못했어요. 인터넷 연결과 저장 공간을 확인하고 다시 눌러 주세요.':name+' 그림을 모두 저장했어요. 이제 인터넷 없이도 볼 수 있어요.')
+ }catch{noteOffline('저장을 시작하지 못했어요. 새로고침한 뒤 다시 눌러 주세요.')}
+ savingArt=false;tell(offlineNote)
 }
 const scrollMode=()=>state.style==='scroll'||(state.style==='auto'&&matchMedia('(max-width:720px)').matches)
 const rpath=(n=idx,p=0)=>`${project?'show':'read'}/${n+1}/${p}`
@@ -352,6 +372,7 @@ document.addEventListener('click',async ev=>{
  case 'about':modal('작품 정보',`<div class="padded"><h3>내일 네 컷 · ${bookTitle}</h3><p>2022 개정 초등 ${unitName}에 맞춘 창작 만화 ${totalEpisodes}화, ${panels.length}컷입니다. 표지와 삽화에는 이미지 생성 도구를 활용했습니다.</p><p>교육부 국정 『${volumeName}』 ${vol.source}을 참고했습니다. 교과서 지문과 듣기 원본은 수업용 도서에서 열어 주세요.</p><p>목소리는 기기의 한국어 음성 합성 기능을 사용합니다. 기기와 설치한 음성에 따라 발음이 다를 수 있습니다. ${course?'만화 속 작품과 사건, 수치, 안내문은 수업을 위해 지은 예시입니다. 한 차시마다 여섯 컷, 마지막 차시는 열두 컷입니다. 단서 수첩은 돋보기를 눌러 펼쳐 보세요.':third?'별빛반 설문 수치와 숲속 이야기는 창작 예시입니다. 발표와 관찰 타이머는 녹음하지 않습니다.':second?'별섬은 이야기 속 가상 장소입니다. 안내장 활동은 내가 다녀온 실제 장소로 해 보세요.':'소리의 길이는 69쪽 발음 기호와 선생님의 시범으로 확인하세요.'}</p><details><summary>글꼴 및 아이콘 이용 허락</summary><pre>${esc(licenses)}</pre></details></div>`);break
  case 'close':dlg.close();break
  case 'settings':settings();break
+ case 'saveart':saveArt(arg==='all');break
  case 'cast':cast();break
  case 'mark':state.book[i]=!state.book[i];save();tell(state.book[i]?'사건 수첩에 책갈피를 꽂았어요.':'책갈피를 뺐어요.');refresh();break
  case 'grid':case 'list':state.list=act==='list';save();refresh();break
