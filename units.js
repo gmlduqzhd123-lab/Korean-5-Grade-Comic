@@ -53,7 +53,7 @@ function expandCourse(data){
 }
 const {ep,people,stages,checks,panels,voices,forecast,images,picks}=course?expandCourse(course):[book1,book2,book3][unit-1]
 const totalEpisodes=ep.length,lastEpisode=totalEpisodes-1
-const art=n=>imageSource(typeof n==='string'&&n.startsWith('cast/')?n:images?.[n]||folder(unit)+n)
+const art=n=>imageSource(typeof n==='number'&&season?.frames[n]?folder(unit)+'c'+(n-season.original):typeof n==='string'&&n.startsWith('cast/')?n:images?.[n]||folder(unit)+n)
 document.title='내일 네 컷 · '+unitName+' · '+bookTitle
 document.documentElement.dataset.volume=partOf(unit)
 document.documentElement.dataset.unit=unit

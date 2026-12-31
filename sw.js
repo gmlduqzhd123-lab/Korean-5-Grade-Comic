@@ -8,7 +8,7 @@ const covers=['./art/','./art/star/','./art/radio/',...newUnits.map(i=>'./art/v'
   .flatMap(dir=>[dir+'cover.webp',dir+'compact.webp',dir+'preview.webp']);
 const CORE = [...covers.filter(url=>url.endsWith('preview.webp')),'./art/cover.webp','./art/compact.webp','./scenes.js?v=11','./year.js?v=11', ...newUnits.map(i=>'./qr-'+i+'.svg'),'./', './manifest.webmanifest', './style.css?v=11.1', './resources.js?v=12', './story.js?v=11',
   './star.js?v=11', './broadcast.js?v=11', './radio.js?v=11', './qr-radio.svg',
-   './fieldbook.js?v=11', './units.js?v=11', './app.js?v=12', './qr-star.svg',
+   './fieldbook.js?v=11', './units.js?v=13', './series-data.js?v=2', './series.js?v=2', './series.css?v=2', './app.js?v=13', './qr-star.svg',
   './icons/apple-touch-icon.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './ys-install.js', './ys-qr.js', './qr.svg', './icons/icon-192.png', './icons/favicon-32.png',
   './fonts/body.woff2', './fonts/title.woff2'];
@@ -31,6 +31,9 @@ for (const i of newUnits) {
  }
  for(let n=1;n<=4*count+6;n++)SCENES.push(prefix+'s'+n+'.webp')
 }
+// 추가 컷은 기존 그림과 별도 주소를 써서 저장한 단원을 이어서 받을 수 있게 한다.
+const inserts=[64,84,94,82,64,88,88,94,64,88,88,76,64,82,88,100]
+inserts.forEach((count,i)=>{ for(let n=1;n<=count;n++)SCENES.push(folders[i]+'c'+n+'.webp') })
 // 여섯 얼굴은 등장인물 소개에서만 쓴다.
 for(let i=0;i<6;i++)SCENES.push('./art/cast/r'+i+'-3.webp')
 
