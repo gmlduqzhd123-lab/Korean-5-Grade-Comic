@@ -6,9 +6,11 @@ const CACHE_PREFIX = 'four-panels-v';
 const newUnits=[0,4,5,6,7,8,9,10,11,12,13,14,15];
 const covers=['./art/','./art/star/','./art/radio/',...newUnits.map(i=>'./art/v'+i+'/')]
   .flatMap(dir=>[dir+'cover.webp',dir+'compact.webp',dir+'preview.webp']);
-const CORE = [...covers.filter(url=>url.endsWith('preview.webp')),'./art/cover.webp','./art/compact.webp','./scenes.js?v=11','./year.js?v=11', ...newUnits.map(i=>'./qr-'+i+'.svg'),'./', './manifest.webmanifest', './style.css?v=11.1', './resources.js?v=12', './story.js?v=11',
+const portalArt=['hero','book0','book1','book2','book3',...Array.from({length:6},(_,i)=>'friend'+i)].map(id=>'./art/portal/'+id+'.webp')
+const portraits=Array.from({length:6},(_,i)=>[1,3,5,12].map(n=>'./art/cast/r'+i+'-'+n+'.webp')).flat()
+const CORE = ['./portal.css?v=1','./portal.js?v=1','./qr-1.svg',...portalArt,...portraits,'./art/v0/c1.webp','./art/star/cover.webp',...covers.filter(url=>url.endsWith('preview.webp')),'./art/cover.webp','./art/compact.webp','./scenes.js?v=11','./year.js?v=11', ...newUnits.map(i=>'./qr-'+i+'.svg'),'./', './manifest.webmanifest', './style.css?v=11.1', './resources.js?v=12', './story.js?v=11',
   './star.js?v=11', './broadcast.js?v=11', './radio.js?v=11', './qr-radio.svg',
-   './fieldbook.js?v=11', './units.js?v=13', './series-data.js?v=2', './series.js?v=2', './series.css?v=2', './app.js?v=13', './qr-star.svg',
+   './fieldbook.js?v=11', './units.js?v=14', './series-data.js?v=2', './series.js?v=2', './series.css?v=2', './app.js?v=14', './qr-star.svg',
   './icons/apple-touch-icon.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './ys-install.js', './ys-qr.js', './qr.svg', './icons/icon-192.png', './icons/favicon-32.png',
   './fonts/body.woff2', './fonts/title.woff2'];
@@ -38,7 +40,7 @@ inserts.forEach((count,i)=>{ for(let n=1;n<=count;n++)SCENES.push(folders[i]+'c'
 for(let i=0;i<6;i++)SCENES.push('./art/cast/r'+i+'-3.webp')
 
 // 표지, 단서 카드, 인물은 기존 저장본을 활용하고 본문과 회차 미리보기만 갱신한다.
-const artVersion=path=>/\/(cover|compact|preview)\.webp$/.test(path)?10
+const artVersion=path=>path.includes('/portal/')?1:/\/(cover|compact|preview)\.webp$/.test(path)?10
   :/\/(?:n\d+|cast\/r\d+-3)\.webp$/.test(path)?7:12;
 
 // 새 본문과 미리보기는 이전 파일과 구분한다. 이전 파일은 새 파일의 저장이 끝날 때까지 오프라인에서 볼 수 있다.
@@ -54,9 +56,10 @@ self.addEventListener('install', (event) => {
     const cache = await caches.open(CACHE);
     await cache.addAll(CORE.filter(url=>!url.endsWith('.webp')).map(url=>new Request(url,{cache:'reload'})));
     await Promise.all(CORE.filter(url=>url.endsWith('.webp')).map(async url=>{
-      if(await cache.match(url))return;
+      const key=artKey(url);
+      if(await cache.match(key))return;
       const response=await fetch(url+'?v='+artVersion(url));
-      if(response.ok)await cache.put(url,response);
+      if(response.ok)await cache.put(key,response);
     }));
     await self.skipWaiting();
   })());

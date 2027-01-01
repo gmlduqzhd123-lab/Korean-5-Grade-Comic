@@ -157,11 +157,8 @@ function answerDrill(i,el){
  row.querySelector('p').textContent=(i%3===answer?'맞았어! ':'다시 골라 봐. ')+why
 }
 
-document.documentElement.dataset.qrName='내일 네 컷 · '+unitName+' · '+vol.title
-if(unit!==1){
- document.documentElement.dataset.qrUrl='https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit='+unit
- document.documentElement.dataset.qrSrc=course?'qr-'+unit+'.svg':third?'qr-radio.svg':'qr-star.svg'
-}
+const publicRoot='https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/'
+const unitQr=course||unit===1?'qr-'+unit+'.svg':third?'qr-radio.svg':'qr-star.svg'
 
 function references(x){
  const span=x.g[0]===x.g[1]?x.g[0]:x.g[0]+'~'+x.g[1]

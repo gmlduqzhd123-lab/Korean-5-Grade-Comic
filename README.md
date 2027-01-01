@@ -2,14 +2,19 @@
 
 2022 개정 초등 국어 5학년 1·2학기 전 단원을 담은 창작 학습 만화입니다. 독서와 매체를 포함해 학기마다 8개 단원, 102화씩 총 **204화 2,622컷**입니다. 〈우리가 그리는 내일〉은 원래 그림 1,314컷에 1,308컷을 더했습니다.
 
-[만화 책장](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/)에서 학기와 **국어 (가)** 또는 **국어 (나)**를 고르면 해당 권의 네 단원이 보입니다. (가)는 독서와 1~3단원, (나)는 매체와 4~6단원입니다. 기존 단원 주소와 QR 코드는 해당 권으로 바로 연결됩니다. **이전 단원**과 **다음 단원**은 교과서 순서대로 이동합니다. 처음부터 읽을 때는 [1학기 독서](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0)에서 시작하세요. 각 단원의 QR 버튼으로 그 단원의 주소를 공유할 수 있습니다.
+[작품 홈](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/#intro)에서 다섯 친구와 말랑이를 만나고, **첫 화부터 읽기**로 1학기 독서 1화 [황금 발자국](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0#read/1/0)을 시작하세요. 읽은 기록이 있으면 [기본 주소](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/)는 최근에 읽던 단원의 책장을 엽니다. 로고나 홈 메뉴를 누르면 언제든 작품 소개로 돌아옵니다.
+
+- **만화 책장 보기**를 누르면 네 권의 표지와 읽은 화 수가 나옵니다. 표지로 해당 권을 열거나 **단원 고르기**에서 바로 이동하세요. 국어 (가)는 독서와 1~3단원, (나)는 매체와 4~6단원입니다.
+- 단원별 **이어읽기**는 마지막으로 보던 화와 두 컷 묶음 또는 탐정 활동을 엽니다. **첫 화부터**는 해당 단원 1화에서 시작합니다. 읽음 표시, 책갈피, 작성한 활동과 작품은 유지됩니다. 선생님 모드에서 시연한 기록은 학생 진도를 바꾸지 않습니다.
+- [등장인물 도감](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/#friends)에서는 인물을 눌러 성격과 고민, 친구 관계, 표정과 대표 에피소드를 볼 수 있습니다. 성장 이야기는 표시된 회차를 끝까지 읽고 탐정 활동으로 넘어가면 열립니다.
+- 설정에서 작품 홈과 도감 배경을 밝게 또는 어둡게 바꿀 수 있습니다. 기기의 동작 줄이기 설정도 반영합니다.
 
 ## [국어 5-1 (가)](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0)
 
 | 단원 | 만화책 | 학생용 | 선생님 모드 |
 | --- | --- | --- | --- |
 | 독서 · 책을 읽고 함께 이야기해요 | [금빛 고양이의 빨간 문](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0) · 10화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0#read/1/0) | [10차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=0#teach/1) |
-| 1. 대화를 나누어요 | [무대에서 사라진 친구](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/) · 13화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/#read/1/0) | [13차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/#teach/1) |
+| 1. 대화를 나누어요 | [무대에서 사라진 친구](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=1) · 13화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=1#read/1/0) | [13차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=1#teach/1) |
 | 2. 체험한 일을 글로 써요 | [별섬의 빈 엽서](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=2) · 14화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=2#read/1/0) | [14차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=2#teach/1) |
 | 3. 발표하고 질문해요 | [방송실의 빈 1분](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=3) · 13화 | [1화 읽기](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=3#read/1/0) | [13차시 수업안](https://gmlduqzhd123-lab.github.io/Korean-5-Grade-Comic/?unit=3#teach/1) |
 
@@ -127,7 +132,9 @@
 
 ## 앱 설치와 QR
 
-책장·사건 수첩·네 컷 만들기·선생님 모드의 맨 윗줄에서 **앱 설치**와 **QR**을 누를 수 있습니다. QR은 선택한 단원의 책장으로 연결됩니다. 한 번 본 장면은 자동으로 저장되어 인터넷 없이도 다시 볼 수 있습니다. 미리 받으려면 설정의 **이 단원 저장**(약 25~40MB)이나 **전체 저장**(약 513MB)을 누르세요. 여러 학생이 함께 열 때 통신량이 커지므로 전체 그림을 자동으로 받지 않습니다. 장면 수나 파일 이름을 바꾸면 [sw.js](sw.js)의 목록과 버전도 함께 고칩니다.
+상단에서 **앱 설치**와 **QR**을 누를 수 있습니다. 홈과 도감의 [기본 QR](qr.svg)은 앱의 기본 주소로, 단원별 책장의 QR은 선택한 단원으로 연결됩니다. 기존 1학기 1단원의 QR은 기본 주소와 같아서 처음 방문하면 작품 홈이 열립니다. 이 단원의 책장을 바로 열려면 [1학기 1단원 전용 QR](qr-1.svg)을 사용하세요.
+
+한 번 본 장면은 자동으로 저장되어 인터넷 없이도 다시 볼 수 있습니다. 미리 받으려면 설정의 **이 단원 저장**(약 25~40MB)이나 **전체 저장**(약 516MB)을 누르세요. 여러 학생이 함께 열 때 통신량이 커지므로 전체 그림을 자동으로 받지 않습니다. 장면 수나 파일 이름을 바꾸면 [sw.js](sw.js)의 목록과 버전도 함께 고칩니다.
 
 ## 실행과 수정
 
@@ -141,7 +148,7 @@ python -m http.server 8000 --bind 127.0.0.1
 - `year.js`에서 나머지 13개 단원의 학습 자료와 기본 대사를 관리합니다. 각 차시의 추가 대사, 그림 설명, 효과음과 마지막 화의 뒷이야기는 `scenes.js`에 있습니다. `art/v번호/`에서 a·b는 기존의 개별 장면, s는 새 장면, n은 활동용 카드입니다. `units.js`의 `expandCourse`에서 각 차시의 배열을 읽어 화면에 필요한 정보로 바꿉니다.
 - `units.js`는 단원 전환과 글쓰기 도구를, `app.js`는 읽기, 수첩, 수업 화면, 네 컷 만들기를 담당합니다.
 - `style.css`에서 반응형 화면과 인쇄 레이아웃을 조정합니다.
-- `art/`에는 표지, 사건별 삽화, 단서 카드와 등장인물 표정 그림이 있습니다. 표지와 삽화는 이미지 생성 도구를 활용했습니다. 16개 단원의 본편 2,622컷은 서로 다른 삽화를 사용합니다. 등장인물 소개에서는 여섯 주인공의 이름에 맞춰 단원마다 같은 초상을 보여 줍니다. 수업에서 활용하는 단서 카드는 탐정 활동과 인쇄 자료에서 다시 볼 수 있습니다.
+- `art/`에는 표지, 사건별 삽화, 단서 카드와 등장인물 표정 그림이 있습니다. 표지와 삽화는 이미지 생성 도구를 활용했습니다. 16개 단원의 본편 2,622컷은 서로 다른 삽화를 사용합니다. `art/portal/`에 새 홈 삽화, 인물 전신 그림 여섯 장과 네 권의 표지가 있습니다. `portal.js`와 `portal.css`에서 홈과 등장인물 도감을 구성합니다. 수업에서 활용하는 단서 카드는 탐정 활동과 인쇄 자료에서 다시 볼 수 있습니다.
 - 본문 삽화는 960×720 WebP로 제공합니다. 기존 장면을 참고해 1차로 80컷, 이어서 나머지 1,234컷을 새로 그려 첫 1,314컷에 적용했습니다. 새 장면은 각 단원의 c1.webp부터 시작합니다. 책장에서는 각 단원의 `thumb1.webp`부터 회차 순서대로 480×360 미리보기를 불러옵니다.
 - Pretendard, 주아체, Lucide 아이콘의 이용 조건은 [licenses](licenses/)에 있습니다.
 

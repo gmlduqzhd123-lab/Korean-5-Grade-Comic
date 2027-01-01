@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const ico=(name,size=20,fill=false)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[name]||icons.star}</svg>`
 const mascot=`<svg viewBox="0 0 62 57" aria-hidden="true" class="mascot"><path d="M7 48 12 38C-3 18 15 3 33 7C59 10 59 41 34 45Q25 47 20 44L8 51Z" stroke="#19214b" stroke-width="3" fill="#fff" stroke-linejoin="round"/><ellipse fill="#172148" cx="20" cy="24" rx="2.7" ry="4.2"/><ellipse fill="#172148" cx="35" cy="24" rx="2.7" ry="4.2"/><path d="M24 29Q28 37 32 29Z" stroke="#172148" stroke-width="2" fill="#ff7b83" stroke-linejoin="round"/><g fill="#ffaca5"><ellipse cx="15" cy="30" rx="4" ry="2.6"/><ellipse cx="40" cy="30" rx="4" ry="2.6"/></g><path d="M48 2l4 6 8 1-5 6 1 8-8-4-7 4 1-8-5-6 8-1Z" stroke="#19214b" stroke-width="2.3" stroke-linejoin="round" fill="#ffdd45"/></svg>`
-const logo=`<a href="#home" class="logo" aria-label="내일 네 컷 책장">${mascot}<b>내일 <em>네 컷</em></b></a>`
+const logo=`<a href="#intro" class="logo" aria-label="내일 네 컷 홈">${mascot}<b>내일 <em>네 컷</em></b></a>`
 const num=i=>String(i+1).padStart(2,'0')
 const btn=(id,icon,text='',cls='soft',label=text,extra='')=>`<button type="button" data-a="${id}" class="${cls}" ${label?'aria-label="'+esc(label)+'" title="'+esc(label)+'"':''} ${extra}>${icon?ico(icon):''}${text?'<span>'+esc(text)+'</span>':''}</button>`
 const a=(href,label,cl='')=>`<a href="#${href}" class="${cl}">${label}</a>`
@@ -42,14 +42,12 @@ const dlg=$('#modal')
 function modal(name,html,cl=''){dlg.className=cl;dlg.innerHTML=`<div class="mhead"><h2 id="dlgname">${name}</h2>${btn('close','x','','icon','닫기')}</div>`+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function go(hash){if(location.hash==='#'+hash)render();else location.hash=hash}
 function header(sel){
- return `<header class="head"><div class="bound topbar">${logo}<nav>${[['home','book-open','만화 책장'],['notes','notebook-pen','사건 수첩'],['studio','panels-top-left','네 컷 만들기']].map(([p,ic,t])=>a(p,ico(ic)+t,p===sel?'current':'')).join('')}</nav><div class="right">${a('teach/'+(idx+1),ico('graduation-cap',21)+'<span>선생님<span class="mode"> 모드</span></span>',sel==='teach'?'teachbtn picked':'teachbtn')}<button type="button" class="teachbtn ys" data-ys-install aria-label="앱 설치"><span class="pic">📲 </span><span class="wide">앱 </span>설치</button><button type="button" class="teachbtn ys" data-qr aria-label="QR 코드로 접속"><span class="pic">📱 </span>QR</button>${btn('settings','settings','','icon','설정')}</div></div></header>`
+ return `<header class="head"><div class="bound topbar">${logo}<nav aria-label="주 메뉴">${[['intro','house','홈'],['home','book-open','만화 책장'],['friends','users-round','등장인물'],['notes','notebook-pen','사건 수첩'],['studio','panels-top-left','네 컷 만들기']].map(([p,ic,t])=>a(p,ico(ic)+t,p===sel?'current':'')).join('')}</nav><div class="right">${a('teach/'+(sel==='friends'?1:idx+1),ico('graduation-cap',21)+'<span>선생님<span class="mode"> 모드</span></span>',sel==='teach'?'teachbtn picked':'teachbtn')}<button type="button" class="teachbtn ys" data-ys-install aria-label="앱 설치">${ico('download',16)}<span class="wide">앱 </span>설치</button><button type="button" class="teachbtn ys" data-qr aria-label="QR 코드로 접속"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h5v3h-2M10 14v2M14 8v2"/></svg>QR</button>${btn('settings','settings','','icon','설정')}</div></div></header>`
 }
 const page=(body,sel=route)=>header(sel)+`<main class="bound" id="main">${shelfNav(sel)}${safe?'':'<div class="alert">이 창에서만 기록돼요. 창을 닫기 전에 사건 수첩을 내려받으세요.</div>'}${body}</main><footer>내일 네 컷 <i></i> 초등 ${volumeName}　·　${label}　${vol.title} ${btn('about','info','작품 정보','linkbtn')}<p class="credit">© 2026 엽쌤. All rights reserved. · <a href="https://gmlduqzhd123-lab.github.io/YScode/">엽쌤의 다른 앱 보기 →</a></p></footer>`
 function bmark(i){return btn('mark:'+i,'bookmark','',state.book[i]?'mark active':'mark',state.book[i]?'책갈피 해제':'책갈피 추가','aria-pressed="'+!!state.book[i]+'"')}
 function home(){
- let l=state.last, link=l==null?'read/1/0':state.done[l]&&l<lastEpisode&&!state.done[l+1]?'read/'+(l+2)+'/0':state.page[l]==='task'?'task/'+(l+1):'read/'+(l+1)+'/'+(state.page[l]||0)
- let title=l==null?'첫 화 읽기':count(state.done)===totalEpisodes?'다시 읽기':(link.split('/')[1]+'화 이어읽기')
- if(count(state.done)===totalEpisodes)link='read/1/0'
+ const resume=resumeAt(state,totalEpisodes)
  let shown=ep.filter(x=>filter==='all'||(filter==='book'?state.book[x.i]:!state.read[x.i]))
  return page(`<section class="hero">
  <picture>
@@ -59,7 +57,7 @@ function home(){
  <div class="covercopy"><div class="cap"><span>${ico('book-open',16)}${volumeName}</span><b></b>${label}　${vol.title}</div>
  <h1>${vol.intro}<br><em>${vol.ending}</em><svg viewBox="0 0 68 67" class="spark" aria-hidden="true"><g fill="#ffdc4d"><path d="M23 0Q24 23 44 23Q24 25 22 49Q20 26 1 25Q20 23 23 0"/><path d="M53 29Q55 42 67 43Q54 44 53 58Q51 45 40 44Q51 42 53 29"/></g></svg></h1>
  <p>${vol.teaser}</p>
- <div class="herobtn">${a(link,ico('play',19,true)+title,'gold cta')}${btn('cast','users-round','등장인물','glass cta')}</div></div>
+ <div class="herobtn">${resume?a(resume.path,ico('play',19,true)+resume.text,'gold cta'):''}${a('read/1/0',ico(resume?'book-open':'play',19,!resume)+'첫 화부터',(resume?'glass':'gold')+' cta')}</div></div>
  </section>
  ${seasonBar()}
  <section class="episodes"><div class="heading"><h2>에피소드 <small>${totalEpisodes}</small></h2><div class="flex tools"><span class="counter"><b>${count(state.read)}</b> / ${totalEpisodes}화 읽음</span><div class="track"><b style="width:${count(state.read)*100/totalEpisodes}%"></b></div>
@@ -68,15 +66,11 @@ function home(){
  let i=x.i;return `<div class="tile">${a('read/'+(i+1)+'/0',`<div class="thumb">${img(x.cover,'',imageSource(folder(unit)+'thumb'+(i+1)))}<b>${num(i)}화${season||course?' · '+x.ids.length+'컷':''}</b>${state.read[i]?'<span class="isRead">'+ico('check',15)+'읽음</span>':''}</div><div class="desc"><h3>${x.title}</h3><p>${stages[i]} <i></i> ${x.skill}</p></div>${ico('chevron-right')}`)}${bmark(i)}</div>`
  }).join('')}</div></section>`)}
 // 책마다 인물이 등장하는 순서가 달라도 소개 그림은 이름에 맞춰 고정한다.
-const castPortrait=Object.fromEntries(Object.keys(book1.people).map((name,i)=>[name,'cast/r'+i+'-3']))
-function cast(){
- modal('별빛초의 친구들',`<div class="castlist">${Object.entries(people).map(([k,[,name,quote,desc]])=>`<div><img alt="${esc(name)}" src="${art(castPortrait[k])}"><section><h3>${name}</h3><strong>“${quote}”</strong><p>${desc}</p></section></div>`).join('')}</div>`,'wide')
-}
 function settings(){
- modal('읽기 설정',`<div class="preferences"><h3>만화 읽는 방식</h3><div class="tabs">${[['auto','자동'],['pair','두 컷씩'],['scroll','이어 보기']].map(([v,t])=>btn('style:'+v,null,t,state.style===v?'picked':'soft')).join('')}</div><p>자동은 넓은 화면에서 두 컷씩, 좁은 화면에서 세로로 보여 줘요.</p><h3>말풍선 글자 크기</h3><div class="tabs">${['보통','크게','더 크게'].map((t,i)=>btn('font:'+i,null,t,state.large===i?'picked':'soft')).join('')}</div><p class="fontdemo">너의 이야기를 듣고 싶어.</p><hr><p>${label}의 진도와 글은 현재 브라우저에 따로 저장돼요. 저장·불러오기·지우기는 이 단원에만 적용돼요. 공용 기기에서는 이름과 개인적인 내용을 적지 마세요. 파일 위치를 바꾸거나 사이트 데이터를 지우면 기록이 사라질 수 있어요.</p>${btn('backup','download','기록 저장','soft')} ${btn('import','book-open','기록 불러오기','soft')}<input id="importFile" type="file" accept=".json" hidden><div>${btn('clearprompt','trash-2','이 단원 기록 지우기','linkbtn')}</div>${'serviceWorker'in navigator?`<hr><h3>인터넷 없이 보기</h3><p id="offlineNote">${offlineNote}</p>${btn('saveart:unit','download','이 단원 저장','soft','이 단원 그림 저장')} ${btn('saveart:all','download','전체 저장','soft','16개 단원 그림 모두 저장')}`:''}</div>`)
+ modal('읽기 설정',`<div class="preferences"><h3>홈과 등장인물 배경</h3><div class="tabs">${[['light','밝게'],['dark','어둡게']].map(([v,t])=>btn('theme:'+v,null,t,portalTheme===v?'picked':'soft')).join('')}</div><h3>만화 읽는 방식</h3><div class="tabs">${[['auto','자동'],['pair','두 컷씩'],['scroll','이어 보기']].map(([v,t])=>btn('style:'+v,null,t,state.style===v?'picked':'soft')).join('')}</div><p>자동은 넓은 화면에서 두 컷씩, 좁은 화면에서 세로로 보여 줘요.</p><h3>말풍선 글자 크기</h3><div class="tabs">${['보통','크게','더 크게'].map((t,i)=>btn('font:'+i,null,t,state.large===i?'picked':'soft')).join('')}</div><p class="fontdemo">너의 이야기를 듣고 싶어.</p><hr><p>${label}의 진도와 글은 현재 브라우저에 따로 저장돼요. 저장·불러오기·지우기는 이 단원에만 적용돼요. 공용 기기에서는 이름과 개인적인 내용을 적지 마세요. 파일 위치를 바꾸거나 사이트 데이터를 지우면 기록이 사라질 수 있어요.</p>${btn('backup','download','기록 저장','soft')} ${btn('import','book-open','기록 불러오기','soft')}<input id="importFile" type="file" accept=".json" hidden><div>${btn('clearprompt','trash-2','이 단원 기록 지우기','linkbtn')}</div>${'serviceWorker'in navigator?`<hr><h3>인터넷 없이 보기</h3><p id="offlineNote">${offlineNote}</p>${btn('saveart:unit','download','이 단원 저장','soft','이 단원 그림 저장')} ${btn('saveart:all','download','전체 저장','soft','16개 단원 그림 모두 저장')}`:''}</div>`)
 }
 // 그림은 본 장면만 자동으로 저장하고, 단원 전체는 원할 때만 내려받는다.
-let offlineNote='한 번 본 장면은 자동으로 저장돼요. 미리 받으려면 와이파이에서 눌러 주세요. 한 단원은 약 25~40MB, 전체는 약 513MB예요.',savingArt=false
+let offlineNote='한 번 본 장면은 자동으로 저장돼요. 미리 받으려면 와이파이에서 눌러 주세요. 한 단원은 약 25~40MB, 전체는 약 516MB예요.',savingArt=false
 const noteOffline=txt=>{offlineNote=txt;const el=$('#offlineNote');if(el)el.textContent=txt}
 async function missingArt(only){
  const worker=(await navigator.serviceWorker.ready).active,ch=new MessageChannel()
@@ -114,7 +108,7 @@ function frame(n,x){
 }
 function read(){
  const x=ep[idx],long=scrollMode(),pages=x.ids.length/2
- step=Math.min(step,pages-1);const st=mode();st.last=idx;st.page[idx]=step;save()
+ step=Math.min(step,pages-1);const st=mode();rememberPlace(st,step)
  const ids=long?x.ids:x.ids.slice(2*step,2*step+2)
  const finish=long||step===pages-1
  return readerHead(x)+`<main id="main" class="reader ${long?'long':''}">
@@ -190,6 +184,7 @@ function textbookTask(x,st){
 }
 function detail(){
  const x=ep[idx],st=mode()
+ rememberPlace(st,'task')
  return readerHead(x,true)+`<main id="main" class="quest"><div class="skillhead"><small>${unitName}</small></div><div class="flex wrap">${tag(num(idx)+'화 · 탐정 활동','search')}<b>${x.title}</b></div>${season?btn('playback','search','장면 탐정 · 그림 찾기와 말풍선 복원','soft s2detect'):''}${radioPanel()}<div class="quizcard">
  <div class="flex start"><div class="scene">${evidence(x)}${btn('clue','search','단서 살펴보기','soft')}</div><section class="questions"><h2>${x.q}</h2>
  ${repeat(3,j=>`<button class="answer ${st[answerKey(idx)][idx]===j?'chosen':''}" data-a="answer:${j}" aria-pressed="${st[answerKey(idx)][idx]===j}"><b>${j+1}</b>${x.answers[2*j]}</button>`)}</section></div>
@@ -311,15 +306,18 @@ function changePage(next){
 function refresh(preserve=true){
  let y=scrollY
  stopSpeech();document.documentElement.style.setProperty('--fs',[1,1.2,1.42][state.large])
- const rdr=['show','read'].includes(route),fn={home,read,show:read,task:detail,practice:detail,notes,teach,studio}[route]||home
+ const rdr=['show','read'].includes(route),fn={intro:welcome,friends:friendsPage,home,read,show:read,task:detail,practice:detail,notes,teach,studio}[route]||home
+ applyPageInfo()
  $('#app').innerHTML=fn()
+ const current=$('nav .current')
+ if(current)current.setAttribute('aria-current','page')
  document.body.classList.toggle('reading',rdr||project||route==='task')
  if(preserve)window.scrollTo(0,y)
 }
 function render(){
  if(dlg.open)dlg.close()
  let [where,j,k]=location.hash.slice(1).split('/')
- route=['home','read','task','notes','studio','teach','show','practice'].includes(where)?where:'home'
+ route=['intro','friends','home','read','task','notes','studio','teach','show','practice'].includes(where)?where:landingRoute()
  project=route==='show'||route==='practice'
  let nextId=Math.max(0,Math.min(lastEpisode,(parseInt(j)||1)-1))
  if(idx!==nextId||!['show','read'].includes(route)){hidden=false;revealed.clear()}
@@ -416,9 +414,9 @@ document.addEventListener('click',async ev=>{
  case 'close':dlg.close();break
  case 'settings':settings();break
  case 'saveart':saveArt(arg==='all');break
- case 'cast':cast();break
  case 'mark':state.book[i]=!state.book[i];save();tell(state.book[i]?'사건 수첩에 책갈피를 꽂았어요.':'책갈피를 뺐어요.');refresh();break
  case 'grid':case 'list':state.list=act==='list';save();refresh();break
+ case 'theme':setPortalTheme(arg);refresh();settings();break
  case 'style':state.style=arg;save();refresh();settings();break
  case 'font':state.large=i;save();refresh();settings();break
  case 'bigger':state.large=(state.large+1)%3;save();refresh();tell(['보통 글자','큰 글자','더 큰 글자'][state.large]);break
